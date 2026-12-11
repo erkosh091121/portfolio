@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOKKA — кофейня в Алматы | Свежий кофе, завтраки, десерты</title>
+<meta name="description" content="Кофейня MOKKA на Достык в Алматы. Свежеобжаренный кофе, авторские напитки, завтраки и десерты. Бронирование столика онлайн. Работаем с 08:00 до 22:00.">
+<meta name="theme-color" content="#2A1E17">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="MOKKA — кофейня в Алматы">
+<meta property="og:description" content="Свежеобжаренный кофе, завтраки и десерты. Бронирование столика онлайн.">
+<meta property="og:image" content="assets/img/og-cover.jpg">
+<meta property="og:locale" content="ru_RU">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232A1E17'/%3E%3Cpath d='M9 12h12v7a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5v-7z' fill='%23F7F2EA'/%3E%3Cpath d='M21 13h2a3 3 0 0 1 0 6h-2' stroke='%23F7F2EA' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+
+<link rel="preload" href="assets/fonts/PlayfairDisplay-700-cyr-11.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="preload" href="assets/img/hero.webp" as="image" type="image/webp" fetchpriority="high">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  "name": "MOKKA",
+  "image": "assets/img/og-cover.jpg",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "ул. Достык, 132",
+    "addressLocality": "Алматы",
+    "addressCountry": "KZ"
+  },
+  "telephone": "+7-777-123-45-67",
+  "openingHours": "Mo-Su 08:00-22:00",
+  "priceRange": "₸₸",
+  "servesCuisine": "Кофе, завтраки, десерты"
+}
+</script>
+
+<style>
+  :root{
+    --cream:#F7F2EA;
+    --paper:#FFFBF5;
+    --ink:#2A1E17;
+    --brown:#3E2C23;
+    --terra:#C4703B;
+    --terra-dark:#A85A2B;
+    --gold:#D9A15B;
+    --muted:#7A6A5F;
+    --line:rgba(62,44,35,.14);
+    --radius:18px;
+    --shadow:0 18px 50px rgba(42,30,23,.12);
+    --serif:'Playfair Display', Georgia, 'Times New Roman', serif;
+    --sans:'Inter', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer}
+  .container{width:min(1160px, calc(100% - 48px));margin-inline:auto}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--terra);font-weight:600;
+  }
+  .eyebrow::before{content:"";width:28px;height:1px;background:var(--terra)}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;letter-spacing:-.01em}
+  h2{font-size:clamp(32px,4.5vw,52px)}
+  .section{padding:clamp(64px,9vw,112px) 0}
+  .section-head{max-width:640px;margin-bottom:clamp(32px,5vw,56px)}
+  .section-head p{margin-top:16px;color:var(--muted);font-size:17px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:15px 28px;border-radius:999px;border:1px solid transparent;
+    font-weight:600;font-size:15px;transition:transform .2s ease, background .2s ease, color .2s ease, box-shadow .2s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--terra);color:#fff;box-shadow:0 12px 28px rgba(196,112,59,.32)}
+  .btn-primary:hover{background:var(--terra-dark)}
+  .btn-ghost{border-color:rgba(247,242,234,.5);color:#fff}
+  .btn-ghost:hover{background:rgba(247,242,234,.12)}
+  .btn-dark{background:var(--ink);color:var(--cream)}
+  .btn-dark:hover{background:#1b120d}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+
+  /* HEADER */
+  header{
+    position:fixed;inset:0 0 auto 0;z-index:50;
+    transition:background .3s ease, box-shadow .3s ease, padding .3s ease;
+    padding:18px 0;
+  }
+  header.scrolled{background:rgba(247,242,234,.94);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line);padding:12px 0}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:.14em;color:#fff;transition:color .3s}
+  header.scrolled .logo{color:var(--ink)}
+  .logo-mark{width:34px;height:34px;border-radius:50%;background:var(--terra);display:grid;place-items:center;color:#fff;font-family:var(--serif);font-size:17px;letter-spacing:0;flex:none}
+  .nav-links{display:flex;gap:30px;align-items:center}
+  .nav-links a{font-size:14px;font-weight:500;color:rgba(255,255,255,.9);transition:color .2s;position:relative}
+  header.scrolled .nav-links a{color:var(--brown)}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1px;background:currentColor;transition:width .25s}
+  .nav-links a:hover::after{width:100%}
+  .nav-cta{padding:11px 22px;font-size:14px}
+  .burger{display:none;background:none;border:0;padding:8px;color:#fff}
+  header.scrolled .burger{color:var(--ink)}
+  .burger span{display:block;width:22px;height:2px;background:currentColor;margin:4px 0;transition:.3s}
+
+  /* HERO */
+  .hero{
+    position:relative;min-height:min(100svh, 980px);display:flex;align-items:flex-end;
+    padding:140px 0 72px;color:#fff;overflow:hidden;
+    background:linear-gradient(160deg,#4a352a,#2A1E17 60%);
+  }
+  .hero-media{position:absolute;inset:0;z-index:0}
+  .hero-media img{width:100%;height:100%;object-fit:cover;opacity:.72;transform:scale(1.04)}
+  .hero-media::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(42,30,23,.72) 0%, rgba(42,30,23,.28) 42%, rgba(42,30,23,.9) 100%);
+  }
+  .hero-inner{position:relative;z-index:1;max-width:1000px}
+  .hero h1{
+    font-size:clamp(42px,6.6vw,88px);
+    margin:18px 0 22px;letter-spacing:-.02em;
+  }
+  .hero h1 em{font-style:italic;color:var(--gold)}
+  .hero p{font-size:clamp(16px,2vw,19px);color:rgba(255,255,255,.82);max-width:520px;margin-bottom:34px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+  .hero-facts{display:flex;gap:36px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.2);padding-top:24px}
+  .fact b{display:block;font-family:var(--serif);font-size:30px;line-height:1;color:#fff}
+  .fact span{font-size:13px;color:rgba(255,255,255,.7);letter-spacing:.04em}
+
+  /* STRIP */
+  .strip{background:var(--ink);color:var(--cream);padding:18px 0;overflow:hidden}
+  .strip-track{display:flex;gap:64px;align-items:center;justify-content:center;flex-wrap:wrap}
+  .strip-item{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:rgba(247,242,234,.82)}
+  .strip-item svg{flex:none;color:var(--gold)}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,6vw,72px);align-items:center}
+  .about-media{position:relative}
+  .about-media img{width:100%;height:clamp(320px,46vw,520px);object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow)}
+  .about-badge{
+    position:absolute;right:-14px;bottom:-14px;background:var(--terra);color:#fff;
+    width:132px;height:132px;border-radius:50%;display:grid;place-items:center;text-align:center;
+    font-size:12px;letter-spacing:.12em;text-transform:uppercase;line-height:1.5;padding:16px;
+    box-shadow:0 16px 32px rgba(196,112,59,.35);
+  }
+  .about-badge b{display:block;font-family:var(--serif);font-size:34px;letter-spacing:0;line-height:1}
+  .about-text p{color:var(--muted);margin-bottom:18px;font-size:16.5px}
+  .about-list{list-style:none;display:grid;gap:14px;margin:26px 0 30px}
+  .about-list li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px}
+  .about-list svg{flex:none;margin-top:3px;color:var(--terra)}
+
+  /* MENU */
+  .menu{background:var(--paper)}
+  .menu-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}
+  .tab{padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:14px;font-weight:500;color:var(--muted);transition:.2s}
+  .tab:hover{border-color:var(--terra);color:var(--terra)}
+  .tab.active{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+  .menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 56px}
+  .menu-grid[hidden]{display:none}
+  .menu-item{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px dashed var(--line)}
+  .menu-item h3{font-family:var(--sans);font-size:16px;font-weight:600;letter-spacing:0}
+  .menu-item .dots{border-bottom:1px dotted rgba(62,44,35,.25);transform:translateY(-4px)}
+  .menu-item .price{font-family:var(--serif);font-size:19px;color:var(--terra);white-space:nowrap}
+  .menu-item .note{grid-column:2 / -1;font-size:13px;color:var(--muted);margin-top:-6px}
+  .menu-foot{margin-top:34px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+
+  /* GALLERY */
+  .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:220px 220px;gap:14px}
+  .gallery-grid figure{overflow:hidden;border-radius:14px;background:#e6dcd0}
+  .gallery-grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .gallery-grid figure:hover img{transform:scale(1.05)}
+  .g1{grid-column:span 2;grid-row:span 2}
+  .g2{grid-column:span 2}
+
+  /* REVIEWS */
+  .reviews{background:var(--ink);color:var(--cream)}
+  .reviews .eyebrow{color:var(--gold)}
+  .reviews .eyebrow::before{background:var(--gold)}
+  .reviews .section-head p{color:rgba(247,242,234,.65)}
+  .review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .review{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column}
+  .stars{color:var(--gold);letter-spacing:3px;font-size:14px;margin-bottom:16px}
+  .review p{color:rgba(247,242,234,.82);font-size:15.5px;flex:1}
+  .review-author{display:flex;align-items:center;gap:12px;margin-top:22px}
+  .avatar{width:42px;height:42px;border-radius:50%;background:var(--terra);display:grid;place-items:center;font-weight:600;color:#fff;flex:none}
+  .review-author b{display:block;font-size:14px;font-weight:600}
+  .review-author span{font-size:12px;color:rgba(247,242,234,.55)}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:start}
+  .info-list{display:grid;gap:22px;margin:28px 0 32px}
+  .info-item{display:flex;gap:16px}
+  .info-icon{width:46px;height:46px;border-radius:50%;background:rgba(196,112,59,.12);color:var(--terra);display:grid;place-items:center;flex:none}
+  .info-item b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:3px}
+  .info-item p,.info-item a{font-size:16px;font-weight:500}
+  .info-item a:hover{color:var(--terra)}
+  .socials{display:flex;gap:10px}
+  .social{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.2s;color:var(--brown)}
+  .social:hover{background:var(--terra);border-color:var(--terra);color:#fff}
+
+  .form-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(24px,4vw,40px);box-shadow:var(--shadow)}
+  .form-card h3{font-size:26px;margin-bottom:8px}
+  .form-card>p{color:var(--muted);font-size:14.5px;margin-bottom:24px}
+  .field{margin-bottom:16px}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  label{display:block;font-size:13px;font-weight:500;color:var(--brown);margin-bottom:6px}
+  input,select,textarea{
+    width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:12px;
+    background:#fff;font:inherit;font-size:15px;color:var(--ink);transition:border-color .2s, box-shadow .2s;
+  }
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--terra);box-shadow:0 0 0 3px rgba(196,112,59,.14)}
+  textarea{resize:vertical;min-height:84px}
+  .form-card .btn{width:100%;margin-top:6px}
+  .form-note{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
+  .consent{display:flex;gap:10px;align-items:flex-start;margin:4px 0 18px}
+  .consent input{width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--terra);cursor:pointer}
+  .consent label{font-size:13px;line-height:1.5;color:var(--muted);margin:0;cursor:pointer}
+  .consent a{color:var(--terra);text-decoration:underline;text-underline-offset:2px}
+  .consent-hint{font-size:11.5px;line-height:1.5;color:var(--muted);margin-top:6px}
+  .consent-error{font-size:12px;color:#B42318;margin-top:6px;font-weight:500}
+  .form-error{font-size:13px;color:#B42318;margin-top:12px;text-align:center}
+  .form-error a{text-decoration:underline}
+  .form-success{display:none;text-align:center;padding:28px 8px}
+  .form-success.show{display:block}
+  .form-success .check{width:64px;height:64px;border-radius:50%;background:rgba(47,125,79,.12);color:#2f7d4f;display:grid;place-items:center;margin:0 auto 16px}
+  .form-success h3{margin-bottom:8px}
+  .form-success p{color:var(--muted);font-size:14.5px}
+
+  /* FOOTER */
+  footer{background:var(--ink);color:rgba(247,242,234,.7);padding:56px 0 32px}
+  .footer-top{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .footer-brand .logo{color:var(--cream)}
+  .footer-brand p{max-width:300px;margin-top:14px;font-size:14px;line-height:1.7}
+  .footer-cols{display:flex;gap:64px;flex-wrap:wrap}
+  .footer-col h4{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--cream);margin-bottom:14px}
+  .footer-col a,.footer-col span{display:block;font-size:14px;margin-bottom:9px;transition:color .2s}
+  .footer-col a:hover{color:var(--gold)}
+  .footer-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;font-size:12.5px}
+  .footer-legal{display:flex;gap:18px;flex-wrap:wrap}
+  .footer-legal a{opacity:.75;text-decoration:underline;text-underline-offset:2px}
+  .footer-legal a:hover{opacity:1}
+
+  /* MOBILE BAR */
+  .mobile-bar{
+    display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;
+    background:rgba(42,30,23,.97);backdrop-filter:blur(10px);
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    gap:10px;
+  }
+  .mobile-bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 8px;border-radius:12px;font-size:13.5px;font-weight:600;color:#fff;background:rgba(255,255,255,.08)}
+  .mobile-bar a.main{background:var(--terra)}
+
+  /* REVEAL — контент виден по умолчанию, анимация только как улучшение */
+  .reveal{transition:opacity .7s ease, transform .7s ease}
+  .reveal.pre{opacity:0;transform:translateY(26px)}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal,.reveal.pre{opacity:1;transform:none;transition:none}
+    .hero-media img{transform:none}
+  }
+
+  /* RESPONSIVE */
+  @media (max-width:960px){
+    .about-grid,.contact-grid{grid-template-columns:1fr}
+    .about-badge{right:14px}
+    .review-grid{grid-template-columns:1fr;gap:14px}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,200px)}
+    .g1,.g2{grid-column:span 1;grid-row:span 1}
+    .menu-grid{grid-template-columns:1fr;gap:0}
+  }
+  @media (max-width:760px){
+    .container{width:calc(100% - 36px)}
+    .nav-links{display:none}
+    .nav-cta{display:none}
+    .burger{display:block}
+    .nav-links.open{
+      display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;
+      gap:0;background:var(--cream);padding:12px 18px 20px;box-shadow:0 20px 40px rgba(42,30,23,.18);
+    }
+    .nav-links.open a{color:var(--brown);padding:13px 0;border-bottom:1px solid var(--line);width:100%}
+    .hero{min-height:min(92svh, 760px);padding-bottom:56px}
+    .hero h1{font-size:clamp(38px,11vw,54px)}
+    .hero h1 br{display:none}
+    .hero-facts{gap:24px}
+    .fact b{font-size:24px}
+    .gallery-grid{grid-template-rows:repeat(2,160px)}
+    .field-row{grid-template-columns:1fr}
+    .mobile-bar{display:flex}
+    footer{padding-bottom:96px}
+    .footer-cols{gap:32px}
+    .strip-track{gap:28px;justify-content:flex-start;flex-wrap:nowrap;animation:marquee 28s linear infinite}
+    @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  }
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="container nav">
+    <a href="#top" class="logo" aria-label="MOKKA — на главную">
+      <span class="logo-mark">M</span>MOKKA
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Основная навигация">
+      <a href="#about">О нас</a>
+      <a href="#menu">Меню</a>
+      <a href="#gallery">Галерея</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <a href="#contact" class="btn btn-primary nav-cta">Забронировать</a>
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-media">
+      <img src="assets/img/hero.webp"
+           alt="Чашка свежего кофе на деревянном столе" fetchpriority="high">
+    </div>
+    <div class="container hero-inner">
+      <span class="eyebrow" style="color:var(--gold)">Алматы · Достык 132</span>
+      <h1>Кофе, ради которого<br> стоит выйти <em>из дома</em></h1>
+      <p>Обжариваем зёрна каждую неделю, готовим на профессиональной технике и любим, когда гости остаются подольше.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Забронировать столик</a>
+        <a href="#menu" class="btn btn-ghost">Смотреть меню</a>
+      </div>
+      <div class="hero-facts">
+        <div class="fact"><b>4.9</b><span>рейтинг в 2ГИС</span></div>
+        <div class="fact"><b>08:00</b><span>открываемся</span></div>
+        <div class="fact"><b>7 лет</b><span>варим кофе</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRIP -->
+  <div class="strip" aria-hidden="true">
+    <div class="strip-track">
+      <div class="strip-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M2 12h20"/></svg>Свежая обжарка</div>
+      <div class="strip-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6 9 17l-5-5"/></svg>Своя выпечка</div>
+      <div class="strip-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Завтраки с 8:00</div>
+      <div class="strip-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Центр города</div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container about-grid">
+      <div class="about-media reveal">
+        <img src="assets/img/about.webp"
+             alt="Уютный интерьер кофейни MOKKA" loading="lazy">
+        <div class="about-badge"><span><b>35</b>посадочных<br>мест</span></div>
+      </div>
+      <div class="about-text reveal">
+        <span class="eyebrow">О кофейне</span>
+        <h2 style="margin:14px 0 20px">Место, где<br>замедляется время</h2>
+        <p>MOKKA — небольшая кофейня в самом центре Алматы. Мы сами выбираем зерно, обжариваем его малыми партиями и настраиваем помол под каждую чашку.</p>
+        <p>Здесь можно поработать с ноутбуком у окна, встретиться с друзьями за завтраком или просто выпить эспрессо на ходу — мы открыты с восьми утра.</p>
+        <ul class="about-list">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Собственная обжарка и свежая выпечка каждый день</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Альтернатива: воронка, аэропресс, колд брю</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Wi-Fi, розетки и тихая зона для работы</li>
+        </ul>
+        <a href="#contact" class="btn btn-dark">Забронировать столик</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="section menu" id="menu">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Меню</span>
+        <h2 style="margin-top:14px">Что попробовать</h2>
+        <p>Классика и авторские напитки. Цены указаны в тенге, порции — стандартные.</p>
+      </div>
+
+      <div class="menu-tabs reveal" role="tablist" aria-label="Категории меню">
+        <button class="tab active" data-tab="coffee" role="tab" aria-selected="true">Кофе</button>
+        <button class="tab" data-tab="drinks" role="tab" aria-selected="false">Не кофе</button>
+        <button class="tab" data-tab="food" role="tab" aria-selected="false">Завтраки</button>
+        <button class="tab" data-tab="dessert" role="tab" aria-selected="false">Десерты</button>
+      </div>
+
+      <div class="menu-grid" data-panel="coffee">
+        <div class="menu-item"><h3>Эспрессо</h3><span class="dots"></span><span class="price">900 ₸</span></div>
+        <div class="menu-item"><h3>Американо</h3><span class="dots"></span><span class="price">1 100 ₸</span></div>
+        <div class="menu-item"><h3>Капучино</h3><span class="dots"></span><span class="price">1 400 ₸</span></div>
+        <div class="menu-item"><h3>Латте</h3><span class="dots"></span><span class="price">1 500 ₸</span></div>
+        <div class="menu-item"><h3>Флэт уайт</h3><span class="dots"></span><span class="price">1 600 ₸</span></div>
+        <div class="menu-item"><h3>Раф ванильный</h3><span class="dots"></span><span class="price">1 800 ₸</span></div>
+        <div class="menu-item"><h3>Колд брю</h3><span class="dots"></span><span class="price">1 700 ₸</span><span class="note">Готовим 12 часов на холодной воде</span></div>
+        <div class="menu-item"><h3>Эспрессо тоник</h3><span class="dots"></span><span class="price">1 900 ₸</span></div>
+      </div>
+
+      <div class="menu-grid" data-panel="drinks" hidden>
+        <div class="menu-item"><h3>Матча латте</h3><span class="dots"></span><span class="price">1 900 ₸</span></div>
+        <div class="menu-item"><h3>Какао</h3><span class="dots"></span><span class="price">1 500 ₸</span></div>
+        <div class="menu-item"><h3>Чай облепиховый</h3><span class="dots"></span><span class="price">1 400 ₸</span></div>
+        <div class="menu-item"><h3>Лимонад домашний</h3><span class="dots"></span><span class="price">1 300 ₸</span></div>
+        <div class="menu-item"><h3>Свежевыжатый апельсин</h3><span class="dots"></span><span class="price">1 800 ₸</span></div>
+        <div class="menu-item"><h3>Вода Bonaqua</h3><span class="dots"></span><span class="price">600 ₸</span></div>
+      </div>
+
+      <div class="menu-grid" data-panel="food" hidden>
+        <div class="menu-item"><h3>Сырники со сметаной</h3><span class="dots"></span><span class="price">2 400 ₸</span></div>
+        <div class="menu-item"><h3>Омлет с томатами</h3><span class="dots"></span><span class="price">2 200 ₸</span></div>
+        <div class="menu-item"><h3>Авокадо-тост</h3><span class="dots"></span><span class="price">2 800 ₸</span><span class="note">На цельнозерновом хлебе, с яйцом пашот</span></div>
+        <div class="menu-item"><h3>Круассан с лососем</h3><span class="dots"></span><span class="price">3 200 ₸</span></div>
+        <div class="menu-item"><h3>Гранола с йогуртом</h3><span class="dots"></span><span class="price">2 100 ₸</span></div>
+        <div class="menu-item"><h3>Сэндвич с индейкой</h3><span class="dots"></span><span class="price">2 600 ₸</span></div>
+      </div>
+
+      <div class="menu-grid" data-panel="dessert" hidden>
+        <div class="menu-item"><h3>Круассан классический</h3><span class="dots"></span><span class="price">1 200 ₸</span></div>
+        <div class="menu-item"><h3>Синнабон</h3><span class="dots"></span><span class="price">1 500 ₸</span></div>
+        <div class="menu-item"><h3>Чизкейк Нью-Йорк</h3><span class="dots"></span><span class="price">1 900 ₸</span></div>
+        <div class="menu-item"><h3>Брауни</h3><span class="dots"></span><span class="price">1 400 ₸</span></div>
+        <div class="menu-item"><h3>Тарт с лимоном</h3><span class="dots"></span><span class="price">1 800 ₸</span></div>
+        <div class="menu-item"><h3>Печенье с шоколадом</h3><span class="dots"></span><span class="price">700 ₸</span></div>
+      </div>
+
+      <div class="menu-foot reveal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--terra)" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2 2"/></svg>
+        Завтраки подаём до 13:00 · Есть веганские альтернативы молока (+300 ₸)
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section" id="gallery">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Галерея</span>
+        <h2 style="margin-top:14px">Атмосфера MOKKA</h2>
+        <p>Тёплый свет, дерево, живые растения и запах свежего кофе.</p>
+      </div>
+      <div class="gallery-grid reveal">
+        <figure class="g1"><img src="assets/img/g1.webp" alt="Бариста готовит кофе" loading="lazy"></figure>
+        <figure class="g2"><img src="assets/img/g2.webp" alt="Латте-арт в чашке" loading="lazy"></figure>
+        <figure><img src="assets/img/g3.webp" alt="Свежие круассаны" loading="lazy"></figure>
+        <figure><img src="assets/img/g4.webp" alt="Кофейные зёрна" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section reviews" id="reviews">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Отзывы</span>
+        <h2 style="margin-top:14px">Что говорят гости</h2>
+        <p>Средняя оценка 4.9 из 5 по отзывам в 2ГИС и Google.</p>
+      </div>
+      <div class="review-grid reveal">
+        <article class="review">
+          <div class="stars" aria-label="5 из 5">★★★★★</div>
+          <p>«Лучший флэт уайт в городе, без шуток. Захожу каждое утро перед работой, бариста уже знают мой заказ».</p>
+          <div class="review-author"><div class="avatar">А</div><div><b>Айгерим</b><span>гость с 2022 года</span></div></div>
+        </article>
+        <article class="review">
+          <div class="stars" aria-label="5 из 5">★★★★★</div>
+          <p>«Брал ноутбук и работал полдня — тихо, есть розетки и вкусный завтрак. Очень уютно и не торопят».</p>
+          <div class="review-author"><div class="avatar">Д</div><div><b>Данияр</b><span>гость с 2023 года</span></div></div>
+        </article>
+        <article class="review">
+          <div class="stars" aria-label="5 из 5">★★★★★</div>
+          <p>«Приходили с семьёй на выходных, детям понравился какао и синнабоны. Персонал очень внимательный».</p>
+          <div class="review-author"><div class="avatar">М</div><div><b>Марина</b><span>гость с 2021 года</span></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="container contact-grid">
+      <div class="reveal">
+        <span class="eyebrow">Контакты</span>
+        <h2 style="margin:14px 0 18px">Заходите<br>в гости</h2>
+        <p style="color:var(--muted);max-width:420px">Мы в центре Алматы, в двух минутах от парка. Бронирование — по форме или звонком.</p>
+
+        <div class="info-list">
+          <div class="info-item">
+            <div class="info-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+            <div><b>Адрес</b><p>ул. Достык, 132, Алматы</p></div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <div><b>Часы работы</b><p>Ежедневно · 08:00 — 22:00</p></div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg></div>
+            <div><b>Телефон</b><a href="tel:+77771234567">+7 (777) 123-45-67</a></div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+            <div><b>Почта</b><a href="mailto:hello@mokka.kz">hello@mokka.kz</a></div>
+          </div>
+        </div>
+
+        <div class="socials">
+          <a class="social" href="https://wa.me/77771234567" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1a12 12 0 0 1-5.9-5.2c-.4-.7-.9-1.6-.9-2.4 0-.9.5-1.3.6-1.5.2-.2.4-.2.5-.2h.4c.1 0 .3 0 .5.4l.7 1.7c.1.2.1.3 0 .5l-.3.4-.3.3c-.1.1-.2.3 0 .5.4.7.9 1.3 1.5 1.8.5.4 1 .7 1.6.9.2.1.4.1.5-.1l.6-.7c.2-.2.3-.2.5-.1l1.7.8c.2.1.3.2.3.3v.1Z"/></svg>
+          </a>
+          <a class="social" href="https://t.me/mokka_almaty" target="_blank" rel="noopener" aria-label="Telegram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.4 18.6 20c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.2 13.1 1.4 11.6c-1-.3-1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.4Z"/></svg>
+          </a>
+          <a class="social" href="https://instagram.com/mokka.almaty" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="form-card reveal">
+        <form id="bookingForm" name="booking" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          <input type="hidden" name="form-name" value="booking">
+          <p hidden><label>Не заполняйте: <input name="bot-field"></label></p>
+
+          <div id="formFields">
+            <h3>Забронировать столик</h3>
+            <p>Оставьте заявку — перезвоним в течение 15 минут и подтвердим бронь.</p>
+
+            <div class="field">
+              <label for="name">Ваше имя</label>
+              <input type="text" id="name" name="name" placeholder="Как к вам обращаться" required maxlength="60" minlength="2" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="phone">Телефон</label>
+              <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required maxlength="18" autocomplete="tel" inputmode="tel">
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="date">Дата</label>
+                <input type="date" id="date" name="date" required>
+              </div>
+              <div class="field">
+                <label for="time">Время</label>
+                <input type="time" id="time" name="time" value="18:00" required>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="guests">Гостей</label>
+                <select id="guests" name="guests">
+                  <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6+</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="zone">Зона</label>
+                <select id="zone" name="zone">
+                  <option>У окна</option><option>На диване</option><option>За столом</option><option>Без разницы</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="comment">Комментарий</label>
+              <textarea id="comment" name="comment" maxlength="300" placeholder="Детский стул, торт, особый повод…"></textarea>
+            </div>
+
+            <div class="consent">
+              <input type="checkbox" id="consent" name="consent" value="yes" required aria-describedby="consentHint consentError">
+              <div>
+                <label for="consent">Я даю согласие на сбор и обработку моих персональных данных (имя, телефон, параметры брони) в соответствии с <a href="privacy.html" target="_blank" rel="noopener">Политикой конфиденциальности</a> и <a href="terms.html" target="_blank" rel="noopener">Пользовательским соглашением</a>.</label>
+                <p class="consent-hint" id="consentHint">Данные передаются на хостинг за пределами Казахстана (трансграничная передача) и используются только для подтверждения брони. <a href="privacy.html#transfer" target="_blank" rel="noopener">Подробнее</a></p>
+                <p class="consent-error" id="consentError" role="alert" hidden>Отметьте согласие — без него мы не можем принять заявку.</p>
+              </div>
+            </div>
+            <input type="hidden" name="consent_version" id="consentVersion" value="1.0">
+            <input type="hidden" name="consent_at" id="consentAt" value="">
+            <input type="hidden" name="source_page" value="booking-form">
+
+            <button type="submit" class="btn btn-primary" id="submitBtn">Отправить заявку</button>
+            <p class="form-note">Собираем только имя и телефон — чтобы подтвердить бронь. Данные не продаём и не передаём рекламным сетям.</p>
+            <p class="form-error" id="formError" role="alert" hidden>Не удалось отправить заявку. Позвоните нам: <a href="tel:+77771234567">+7 (777) 123-45-67</a>.</p>
+          </div>
+
+          <div class="form-success" id="formSuccess" role="status">
+            <div class="check"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <h3>Заявка отправлена</h3>
+            <p>Спасибо! Мы перезвоним в течение 15 минут и подтвердим бронирование.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#top" class="logo"><span class="logo-mark">M</span>MOKKA</a>
+        <p>Кофейня в центре Алматы. Свежая обжарка, домашняя выпечка и место, где можно просто выдохнуть.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Навигация</h4>
+          <a href="#about">О нас</a>
+          <a href="#menu">Меню</a>
+          <a href="#gallery">Галерея</a>
+          <a href="#contact">Контакты</a>
+        </div>
+        <div class="footer-col">
+          <h4>Контакты</h4>
+          <a href="tel:+77771234567">+7 (777) 123-45-67</a>
+          <a href="mailto:hello@mokka.kz">hello@mokka.kz</a>
+          <span>ул. Достык, 132</span>
+        </div>
+        <div class="footer-col">
+          <h4>Часы</h4>
+          <span>Пн–Пт: 08:00–22:00</span>
+          <span>Сб–Вс: 09:00–22:00</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> MOKKA. Все права защищены.</span>
+      <nav class="footer-legal" aria-label="Правовая информация">
+        <a href="privacy.html">Политика конфиденциальности</a>
+        <a href="terms.html">Пользовательское соглашение</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a href="tel:+77771234567" aria-label="Позвонить">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg>
+    Позвонить
+  </a>
+  <a class="main" href="https://wa.me/77771234567" target="_blank" rel="noopener">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1a12 12 0 0 1-5.9-5.2c-.4-.7-.9-1.6-.9-2.4 0-.9.5-1.3.6-1.5.2-.2.4-.2.5-.2h.4c.1 0 .3 0 .5.4l.7 1.7c.1.2.1.3 0 .5l-.3.4-.3.3c-.1.1-.2.3 0 .5.4.7.9 1.3 1.5 1.8.5.4 1 .7 1.6.9.2.1.4.1.5-.1l.6-.7c.2-.2.3-.2.5-.1l1.7.8c.2.1.3.2.3.3v.1Z"/></svg>
+    WhatsApp
+  </a>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var header = document.getElementById('header');
+  var burger = document.getElementById('burger');
+  var navLinks = document.getElementById('navLinks');
+  var year = document.getElementById('year');
+
+  if (year) year.textContent = new Date().getFullYear();
+
+  function onScroll(){
+    if (window.scrollY > 40) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  if (burger && navLinks){
+    burger.addEventListener('click', function(){
+      var open = navLinks.classList.toggle('open');
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    });
+    navLinks.addEventListener('click', function(e){
+      if (e.target.tagName === 'A'){
+        navLinks.classList.remove('open');
+        burger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  // Menu tabs
+  var tabs = document.querySelectorAll('.tab');
+  var panels = document.querySelectorAll('[data-panel]');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      var key = tab.getAttribute('data-tab');
+      tabs.forEach(function(t){
+        var active = t === tab;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      panels.forEach(function(p){
+        p.hidden = p.getAttribute('data-panel') !== key;
+      });
+    });
+  });
+
+  // Reveal on scroll
+  var reveals = document.querySelectorAll('.reveal');
+  var noMotion = /[?&]shot=1/.test(location.search) ||
+    (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if ('IntersectionObserver' in window && !noMotion){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          entry.target.classList.remove('pre');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    reveals.forEach(function(el){
+      var rect = el.getBoundingClientRect();
+      var alreadyVisible = rect.top < window.innerHeight * 0.92 && rect.bottom > 0;
+      if (!alreadyVisible) el.classList.add('pre');
+      io.observe(el);
+    });
+  }
+
+  // Form
+  var form = document.getElementById('bookingForm');
+  var fields = document.getElementById('formFields');
+  var success = document.getElementById('formSuccess');
+  var dateInput = document.getElementById('date');
+  var consentBox = document.getElementById('consent');
+  var consentError = document.getElementById('consentError');
+  var consentAt = document.getElementById('consentAt');
+  var submitBtn = document.getElementById('submitBtn');
+  var formError = document.getElementById('formError');
+
+  if (dateInput){
+    var today = new Date();
+    var iso = today.toISOString().split('T')[0];
+    dateInput.min = iso;
+    dateInput.value = iso;
+  }
+
+  if (consentBox && consentError){
+    consentBox.addEventListener('change', function(){
+      if (consentBox.checked) consentError.hidden = true;
+    });
+  }
+
+  if (form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if (formError) formError.hidden = true;
+
+      var name = document.getElementById('name');
+      var phone = document.getElementById('phone');
+      var valid = true;
+
+      [name, phone].forEach(function(input){
+        input.style.borderColor = '';
+        if (!input.value.trim()){
+          input.style.borderColor = '#C0392B';
+          valid = false;
+        }
+      });
+
+      var digits = phone.value.replace(/\D/g, '');
+      if (digits.length < 10 || digits.length > 15){
+        phone.style.borderColor = '#C0392B';
+        valid = false;
+      }
+
+      if (consentBox && !consentBox.checked){
+        valid = false;
+        if (consentError) consentError.hidden = false;
+        consentBox.focus();
+      }
+
+      if (!valid){
+        if (name.value.trim()) phone.focus();
+        else name.focus();
+        return;
+      }
+
+      if (consentAt) consentAt.value = new Date().toISOString();
+      if (submitBtn){
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Отправляем…';
+      }
+
+      fetch(form.getAttribute('action') || '/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(form)).toString()
+      }).then(function(res){
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        fields.style.display = 'none';
+        success.classList.add('show');
+        form.reset();
+        if (dateInput) dateInput.value = new Date().toISOString().split('T')[0];
+      }).catch(function(){
+        if (formError) formError.hidden = false;
+      }).finally(function(){
+        if (submitBtn){
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Отправить заявку';
+        }
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>

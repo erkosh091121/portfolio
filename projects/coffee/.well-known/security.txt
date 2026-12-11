@@ -1,0 +1,4 @@
+Contact: mailto:hello@mokka.kz
+Expires: 2027-12-11T00:00:00.000Z
+Preferred-Languages: ru, kk, en
+Canonical: https://example.kz/.well-known/security.txt
