@@ -13,7 +13,7 @@
 <meta property="og:image" content="assets/img/og-cover.jpg">
 <meta property="og:locale" content="ru_RU">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://mokka-bookings.pages.dev; form-action 'self' https://mokka-bookings.pages.dev; base-uri 'self'; object-src 'none'">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232A1E17'/%3E%3Cpath d='M9 12h12v7a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5v-7z' fill='%23F7F2EA'/%3E%3Cpath d='M21 13h2a3 3 0 0 1 0 6h-2' stroke='%23F7F2EA' stroke-width='2' fill='none'/%3E%3C/svg%3E">
 
@@ -531,7 +531,7 @@
       </div>
 
       <div class="form-card reveal">
-        <form id="bookingForm" name="booking" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <form id="bookingForm" name="booking" method="POST" action="https://mokka-bookings.pages.dev/api/booking" novalidate>
           <input type="hidden" name="form-name" value="booking">
           <p hidden><label>Не заполняйте: <input name="bot-field"></label></p>
 
