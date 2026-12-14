@@ -1,0 +1,1962 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>БЕЛЫЙ — стоматология в Алматы | Демо-проект</title>
+  <meta name="description" content="БЕЛЫЙ — демо-сайт частной стоматологии в Алматы: услуги и цены, калькулятор лечения, врачи и запись на приём.">
+  <meta name="theme-color" content="#F6F7F3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if ('IntersectionObserver' in window && !reduce) {
+        document.documentElement.classList.add('js');
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #F6F7F3;
+      --ink: #10231C;
+      --accent: #2E7D5B;
+      --accent-strong: #235F46;
+      --mint: #DDF0E5;
+      --white: #FFFFFF;
+      --danger: #9E2F24;
+      --line: #C8D2CB;
+      --line-strong: #74877D;
+      --line-dark: rgba(246, 247, 243, 0.24);
+      --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-body: "Manrope", "Segoe UI", Arial, sans-serif;
+      --pad: clamp(20px, 3.89vw, 56px);
+      --gutter: clamp(16px, 1.67vw, 24px);
+      --section-y: clamp(56px, 7.8vw, 112px);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    body, button, input { font-family: var(--font-body); }
+    img { display: block; max-width: 100%; height: auto; }
+    h1, h2, h3, p, figure, dl, dd, dt, ul, ol, fieldset, legend { margin: 0; padding: 0; }
+    ul, ol { list-style: none; }
+    fieldset { border: 0; min-width: 0; }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    [hidden] { display: none !important; }
+    ::selection { background: var(--accent); color: var(--white); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    .wrap {
+      width: 100%;
+      max-width: 1440px;
+      margin-inline: auto;
+      padding-inline: var(--pad);
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .skip-link {
+      position: absolute;
+      left: var(--pad);
+      top: -120px;
+      z-index: 100;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 12px 18px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .skip-link:focus { top: 12px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 56px;
+      padding: 0 28px;
+      border: 1px solid transparent;
+      border-radius: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.2;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.14s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn--primary { background: var(--accent); border-color: var(--accent); color: var(--white); }
+    .btn--ghost { background: transparent; border-color: var(--ink); color: var(--ink); }
+    .btn--compact { min-height: 44px; padding: 0 18px; }
+
+    /* Header */
+    .site-header { padding-block: clamp(16px, 1.9vw, 26px); }
+    .site-header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(18px, 3vw, 44px);
+    }
+    .brand { display: inline-flex; flex-direction: column; align-items: flex-start; flex: none; line-height: 1; }
+    .brand__name {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 2.3vw, 2.1rem);
+      font-weight: 600;
+      line-height: 0.9;
+      letter-spacing: 0.11em;
+    }
+    .brand__sub {
+      margin-top: 5px;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: 0.03em;
+      color: var(--accent-strong);
+    }
+    .site-nav { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 36px); margin-left: auto; }
+    .site-nav a, .site-phone {
+      padding-block: 6px;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .site-nav a {
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 6px;
+      transition: color 0.18s ease, text-decoration-color 0.18s ease;
+    }
+    .site-phone { font-weight: 600; transition: color 0.18s ease; }
+    .site-header__cta { display: none; flex: none; }
+
+    /* Shared section typography */
+    .section { padding-block: var(--section-y); scroll-margin-top: 16px; }
+    .section--mint { background: var(--mint); }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.35rem, 5.3vw, 5rem);
+      font-weight: 600;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .section-intro {
+      max-width: 42ch;
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .section-head {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gutter);
+      align-items: end;
+      margin-bottom: clamp(36px, 4.4vw, 64px);
+    }
+
+    /* Hero */
+    .hero { padding-top: clamp(24px, 3.2vw, 46px); padding-bottom: var(--section-y); }
+    .hero__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 7.55fr) minmax(0, 4.45fr);
+      column-gap: clamp(24px, 3.2vw, 48px);
+      align-items: stretch;
+    }
+    .hero__copy {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding-top: clamp(2px, 0.8vw, 12px);
+    }
+    .hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(3.35rem, 8.9vw, 8rem);
+      font-weight: 600;
+      line-height: 0.84;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+    .hero__title .line { display: block; white-space: nowrap; }
+    .hero__body { margin-top: clamp(28px, 3.6vw, 52px); }
+    .hero__lead {
+      max-width: 42ch;
+      margin-bottom: 28px;
+      font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+      line-height: 1.58;
+      color: var(--ink);
+    }
+    .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero__facts {
+      display: grid;
+      grid-template-columns: auto auto;
+      justify-content: space-between;
+      gap: 18px 32px;
+      margin-top: auto;
+      padding-top: 26px;
+      border-top: 1px solid var(--line);
+    }
+    .hero__fact { display: flex; flex-direction: column; gap: 4px; }
+    .hero__fact dt { font-size: 16px; font-weight: 500; line-height: 1.3; color: var(--ink); }
+    .hero__fact dd { font-size: 18px; font-weight: 600; line-height: 1.3; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .hero__media {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: clamp(10px, 1.1vw, 16px) clamp(10px, 1.1vw, 16px) 0;
+      background: var(--mint);
+    }
+    .hero__photo { flex: 0 0 auto; margin: 0; overflow: clip; background: #D7E5E3; }
+    .hero__photo img {
+      width: 100%;
+      height: clamp(480px, 43vw, 632px);
+      object-fit: cover;
+      object-position: 50% 52%;
+    }
+    .hero__caption {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 2px 17px;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    /* Services */
+    .services .section-head .section-title { grid-column: 1 / span 6; }
+    .services .section-head .section-intro { grid-column: 8 / span 5; }
+    .services__body {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gutter);
+      align-items: start;
+    }
+    .price-list {
+      grid-column: 1 / span 7;
+      border-top: 1px solid var(--line);
+    }
+    .price-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 24px;
+      align-items: start;
+      padding: clamp(20px, 1.9vw, 26px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .price-row__name {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 2.5vw, 2.25rem);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
+    .price-row__desc {
+      max-width: 46ch;
+      margin-top: 8px;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .price-row__cost {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      padding-top: 4px;
+      text-align: right;
+      white-space: nowrap;
+    }
+    .price-row__kzt {
+      font-size: clamp(1.125rem, 1.4vw, 1.25rem);
+      font-weight: 600;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+    .price-row__usd {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--accent-strong);
+      font-variant-numeric: tabular-nums;
+    }
+    .services__media { grid-column: 9 / span 4; margin: 0; }
+    .services__media img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: 50% 42%;
+    }
+    .services__caption {
+      padding: 18px 20px;
+      background: var(--mint);
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+    .services__note {
+      max-width: 58ch;
+      margin-top: 24px;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    /* Calculator */
+    .calc .section-head .section-title { grid-column: 1 / span 7; }
+    .calc .section-head .section-intro { grid-column: 9 / span 4; }
+    .calc__body {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gutter);
+      align-items: start;
+    }
+    .calc__options { grid-column: 1 / span 7; min-width: 0; }
+    .calc-list { border-top: 1px solid rgba(16, 35, 28, 0.32); }
+    .calc-list > li { border-bottom: 1px solid rgba(16, 35, 28, 0.24); }
+    .calc-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: clamp(15px, 1.45vw, 20px) 0;
+      cursor: pointer;
+    }
+    .check {
+      -webkit-appearance: none;
+      appearance: none;
+      display: inline-grid;
+      place-content: center;
+      flex: none;
+      width: 26px;
+      height: 26px;
+      margin: 0;
+      padding: 0;
+      border: 1.5px solid var(--ink);
+      border-radius: 0;
+      background: transparent;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .check::before {
+      content: "";
+      width: 13px;
+      height: 7px;
+      border-left: 2.5px solid var(--white);
+      border-bottom: 2.5px solid var(--white);
+      transform: translateY(-1px) rotate(-45deg) scale(0);
+      transition: transform 0.16s ease;
+    }
+    .check:checked { background: var(--accent); border-color: var(--accent); }
+    .check:checked::before { transform: translateY(-1px) rotate(-45deg) scale(1); }
+    .check:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .calc-row__title { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .calc-row__name {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      transition: color 0.18s ease;
+    }
+    .calc-row__unit { font-size: 16px; font-weight: 500; line-height: 1.3; color: var(--ink); }
+    .calc-row__price {
+      margin-left: auto;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.3;
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .calc-row.is-selected .calc-row__name { color: var(--accent-strong); }
+    .calc__summary {
+      grid-column: 9 / span 4;
+      min-width: 0;
+      padding: clamp(24px, 2.6vw, 36px);
+      background: var(--bg);
+    }
+    .calc-summary__top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .calc-summary__title { font-size: 16px; font-weight: 700; line-height: 1.3; }
+    .calc-summary__count { font-size: 16px; font-weight: 500; line-height: 1.3; }
+    .calc-summary__label { display: block; font-size: 16px; font-weight: 600; line-height: 1.3; }
+    .calc-summary__amount { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+    .calc-summary__num {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 5.3vw, 5.25rem);
+      font-weight: 600;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .calc-summary__unit { font-size: clamp(1.5rem, 2vw, 1.875rem); font-weight: 600; line-height: 1; }
+    .calc-summary__usd { margin-top: 8px; font-size: 20px; font-weight: 600; line-height: 1.3; color: var(--accent-strong); font-variant-numeric: tabular-nums; }
+    .calc-summary__breakdown-wrap { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .calc-summary__empty { font-size: 16px; line-height: 1.45; color: var(--ink); }
+    .calc-summary__breakdown { font-size: 16px; line-height: 1.4; }
+    .calc-summary__breakdown li { display: flex; justify-content: space-between; gap: 16px; padding-block: 5px; }
+    .calc-summary__breakdown li span:last-child { white-space: nowrap; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .calc-summary__note { margin-top: 22px; font-size: 16px; line-height: 1.45; color: var(--ink); }
+    .calc-summary__btn { width: 100%; margin-top: 20px; }
+
+    /* Doctors */
+    .doctors__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: clamp(28px, 5vw, 80px);
+      align-items: start;
+    }
+    .doctors__media { position: relative; margin: 0; }
+    .doctors__photo { overflow: clip; background: #D9E1DD; }
+    .doctors__photo img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: 58% 50%;
+    }
+    .doctors__caption {
+      position: relative;
+      z-index: 1;
+      width: 78%;
+      margin: -44px 0 0 auto;
+      padding: 18px 22px;
+      background: var(--mint);
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+    .doctors__content { min-width: 0; }
+    .doctors__title { max-width: 12ch; margin-bottom: 20px; }
+    .doctors__lead { max-width: 48ch; margin-bottom: clamp(28px, 3.2vw, 40px); font-size: 18px; line-height: 1.55; }
+    .doctors__list { border-top: 1px solid var(--line); }
+    .doctor {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 4px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .doctor__name {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 2.4vw, 2.35rem);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -0.01em;
+    }
+    .doctor__meta { font-size: 16px; font-weight: 500; line-height: 1.45; }
+    .doctor__sep { padding-inline: 3px; }
+    .doctor__years { color: var(--accent-strong); font-weight: 600; }
+
+    /* Booking */
+    .booking__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+      grid-template-areas: "intro panel" "figure panel";
+      column-gap: clamp(28px, 4.5vw, 72px);
+      align-items: start;
+    }
+    .booking__intro { grid-area: intro; min-width: 0; }
+    .booking__title { max-width: 8ch; margin-bottom: 20px; outline: none; }
+    .booking__lead { max-width: 36ch; font-size: 18px; line-height: 1.55; }
+    .booking__noscript { margin-top: 16px; font-size: 16px; line-height: 1.5; }
+    .booking__figure { grid-area: figure; margin: 40px 0 0; }
+    .booking__figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 50%; }
+    .booking__caption {
+      padding: 16px 18px;
+      background: var(--mint);
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+    .booking__panel {
+      grid-area: panel;
+      min-width: 0;
+      padding: clamp(22px, 3.2vw, 46px);
+      background: var(--white);
+    }
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 34px;
+    }
+    .stepper__item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 14px;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+    .stepper__item::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: var(--line);
+      transition: background-color 0.2s ease;
+    }
+    .stepper__item.is-active::before, .stepper__item.is-done::before { background: var(--accent); }
+    .stepper__num {
+      display: inline-grid;
+      place-items: center;
+      flex: none;
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .stepper__item.is-active .stepper__num { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+    .stepper__item.is-done .stepper__num { background: var(--accent); border-color: var(--accent); color: var(--white); }
+    .stepper__item.is-active .stepper__label { font-weight: 700; }
+    .step-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 2.4vw, 2.25rem);
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      outline: none;
+    }
+    .step-lead { max-width: 54ch; margin-top: 10px; font-size: 16px; line-height: 1.5; }
+    .form-fieldset { margin-top: 24px; }
+    .field-label { display: block; margin-bottom: 9px; font-size: 16px; font-weight: 700; line-height: 1.3; }
+    .field-hint { margin: -2px 0 12px; font-size: 16px; line-height: 1.4; }
+    .booking-services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .booking-service {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 62px;
+      padding: 12px 14px;
+      background: var(--bg);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .booking-service__name { font-size: 16px; font-weight: 600; line-height: 1.3; }
+    .booking-service__price { margin-left: auto; font-size: 16px; font-weight: 600; line-height: 1.3; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .booking-service.is-selected, .doctor-option.is-selected { background: var(--mint); border-color: var(--accent); }
+    .doctor-list { display: grid; gap: 8px; }
+    .doctor-option {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 14px;
+      background: var(--bg);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .radio {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: none;
+      width: 22px;
+      height: 22px;
+      margin: 0;
+      border: 1.5px solid var(--ink);
+      border-radius: 50%;
+      background: var(--white);
+      cursor: pointer;
+      transition: border 0.16s ease, background-color 0.16s ease;
+    }
+    .radio:checked { border: 7px solid var(--accent); }
+    .radio:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .doctor-option__text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .doctor-option__name { font-size: 17px; font-weight: 600; line-height: 1.3; }
+    .doctor-option__meta { font-size: 16px; font-weight: 400; line-height: 1.35; }
+    .date-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+    .date-btn, .slot-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line-strong);
+      border-radius: 0;
+      background: var(--white);
+      color: var(--ink);
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .date-btn { min-height: 86px; padding: 8px 4px; line-height: 1.1; }
+    .date-btn__dow, .date-btn__mon { font-size: 16px; font-weight: 500; line-height: 1.2; }
+    .date-btn__num { font-family: var(--font-display); font-size: 2rem; font-weight: 600; line-height: 1; }
+    .date-btn[aria-pressed="true"], .slot-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--white); }
+    .time-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+    .slot-btn { min-height: 50px; padding: 6px 4px; font-size: 16px; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
+    .error {
+      margin-top: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--danger);
+    }
+    .has-error .booking-service, .has-error .doctor-option { border-color: var(--danger); }
+    .has-error .date-btn, .has-error .slot-btn { border-color: var(--danger); }
+    .step-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 30px; }
+    .booking-recap {
+      margin-top: 20px;
+      padding: 14px 16px;
+      background: var(--mint);
+      font-size: 16px;
+      line-height: 1.45;
+    }
+    .booking-recap p { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 10px; }
+    .booking-recap p + p { margin-top: 6px; }
+    .booking-recap__key { font-weight: 600; }
+    .field { margin-top: 20px; }
+    .input {
+      display: block;
+      width: 100%;
+      height: 56px;
+      padding: 0 16px;
+      border: 1px solid transparent;
+      border-radius: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 17px;
+      font-weight: 500;
+      line-height: 1.3;
+      -webkit-appearance: none;
+      appearance: none;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .input::placeholder { color: #586A61; opacity: 1; }
+    .input:focus-visible { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 2px; }
+    .input[aria-invalid="true"] { border-color: var(--danger); }
+    .input[aria-invalid="true"]:focus-visible { outline-color: var(--danger); }
+    .consent-wrap { margin-top: 22px; }
+    .consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 16px;
+      line-height: 1.45;
+      cursor: pointer;
+    }
+    .consent .check { width: 22px; height: 22px; margin-top: 2px; }
+    .consent .check::before { width: 11px; height: 6px; }
+    .consent input[aria-invalid="true"] { border-color: var(--danger); }
+    .form-note { margin-top: 16px; font-size: 16px; line-height: 1.45; }
+    .booking-success { padding: 2px 0; }
+    .booking-success__title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 2.8vw, 2.75rem);
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      outline: none;
+    }
+    .booking-success__lead { max-width: 48ch; margin-top: 12px; font-size: 17px; line-height: 1.55; }
+    .success-list { margin-top: 24px; border-top: 1px solid var(--line); }
+    .success-list > div {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .success-list dt { font-size: 16px; font-weight: 600; line-height: 1.45; }
+    .success-list dd { font-size: 16px; font-weight: 500; line-height: 1.45; }
+    .success-list__meta { display: block; font-weight: 400; }
+    .booking-success .btn { margin-top: 24px; }
+
+    /* Footer */
+    .footer {
+      padding-top: clamp(64px, 7vw, 110px);
+      padding-bottom: clamp(28px, 3vw, 40px);
+      background: var(--ink);
+      color: var(--bg);
+    }
+    .footer :focus-visible { outline-color: var(--mint); }
+    .footer__contacts {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: clamp(28px, 5vw, 80px);
+      align-items: start;
+    }
+    .footer__title {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 5.2vw, 4.8rem);
+      font-weight: 600;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+    }
+    .footer__lead { max-width: 34ch; margin-top: 20px; font-size: 18px; line-height: 1.55; }
+    .footer__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 32px; }
+    .footer__item dt { margin-bottom: 6px; font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--mint); }
+    .footer__item dd { font-size: 18px; font-weight: 500; line-height: 1.45; }
+    .footer__item a {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-decoration-color: rgba(221, 240, 229, 0.45);
+      text-underline-offset: 5px;
+      transition: color 0.18s ease, text-decoration-color 0.18s ease;
+    }
+    .footer__wordmark {
+      margin-top: clamp(56px, 7vw, 104px);
+      margin-bottom: clamp(30px, 4vw, 52px);
+      font-family: var(--font-display);
+      font-size: clamp(5rem, 28vw, 26rem);
+      font-weight: 600;
+      line-height: 0.72;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+      color: var(--bg);
+      user-select: none;
+    }
+    .footer__bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px 48px;
+      flex-wrap: wrap;
+      padding-top: 24px;
+      border-top: 1px solid var(--line-dark);
+    }
+    .footer__legal { max-width: 78ch; font-size: 16px; line-height: 1.5; }
+    .footer__back {
+      flex: none;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.4;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-decoration-color: rgba(246, 247, 243, 0.45);
+      text-underline-offset: 5px;
+      transition: color 0.18s ease, text-decoration-color 0.18s ease;
+    }
+
+    /* Reveal on scroll */
+    .js .reveal {
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity 0.7s var(--ease-out) var(--reveal-delay, 0ms),
+        transform 0.85s var(--ease-out) var(--reveal-delay, 0ms);
+    }
+    .js .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    /* Pointers and interactive feedback */
+    @media (hover: hover) and (pointer: fine) {
+      .btn--primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
+      .btn--ghost:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+      .site-nav a:hover { color: var(--accent-strong); text-decoration-color: var(--accent-strong); }
+      .site-phone:hover { color: var(--accent-strong); }
+      .calc-row:hover .calc-row__name { color: var(--accent-strong); }
+      .booking-service:hover, .doctor-option:hover { border-color: var(--accent); }
+      .date-btn:hover, .slot-btn:hover { border-color: var(--accent); }
+      .footer__item a:hover, .footer__back:hover { color: var(--mint); text-decoration-color: var(--mint); }
+    }
+
+    /* Responsive */
+    @media (max-width: 1120px) {
+      .hero__facts { gap: 16px 24px; }
+      .calc-summary__num { font-size: clamp(3.35rem, 5.4vw, 4.8rem); }
+    }
+
+    @media (max-width: 960px) {
+      .booking__grid {
+        grid-template-columns: 1fr;
+        grid-template-areas: "intro" "panel" "figure";
+        row-gap: 28px;
+      }
+      .booking__title { max-width: none; }
+      .booking__lead { max-width: 56ch; }
+      .booking__figure { margin-top: 0; }
+      .booking__figure img { aspect-ratio: 16 / 9; }
+      .calc__body { display: block; }
+      .calc__summary { margin-top: 28px; }
+      .calc-summary__num { font-size: clamp(4rem, 8vw, 5.25rem); }
+    }
+
+    @media (max-width: 860px) {
+      .site-nav, .site-phone { display: none; }
+      .site-header__cta { display: inline-flex; }
+      .hero__grid { grid-template-columns: 1fr; row-gap: 32px; }
+      .hero__copy { padding-top: 0; }
+      .hero__title { font-size: clamp(2.85rem, 13.5vw, 5.9rem); }
+      .hero__body { margin-top: 24px; }
+      .hero__facts { margin-top: 32px; }
+      .hero__media { padding: 14px 14px 0; }
+      .hero__photo img { height: 420px; }
+      .footer__contacts { grid-template-columns: 1fr; row-gap: 32px; }
+      .footer__lead { max-width: 52ch; }
+    }
+
+    @media (max-width: 680px) {
+      .section-head { grid-template-columns: 1fr; row-gap: 16px; }
+      .services .section-head .section-title,
+      .services .section-head .section-intro,
+      .calc .section-head .section-title,
+      .calc .section-head .section-intro { grid-column: auto; }
+      .section-intro { max-width: 52ch; }
+      .services__body { display: block; }
+      .price-list { width: 100%; }
+      .services__media { width: 100%; margin-top: 32px; }
+      .services__media img { aspect-ratio: 16 / 10; }
+      .doctors__grid { grid-template-columns: 1fr; row-gap: 32px; }
+      .doctors__media { max-width: 520px; }
+      .doctors__photo img { aspect-ratio: 4 / 3; }
+      .doctors__caption { width: auto; margin: 0; padding: 16px 18px; }
+      .doctors__title { max-width: none; }
+    }
+
+    @media (max-width: 600px) {
+      .hero__actions { flex-direction: column; align-items: stretch; }
+      .hero__actions .btn { width: 100%; }
+      .booking-services { grid-template-columns: 1fr; }
+      .date-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .step-actions { flex-direction: column; align-items: stretch; }
+      .step-actions .btn { width: 100%; }
+      .stepper__item { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .stepper__num { width: 24px; height: 24px; }
+      .booking__panel { padding: 22px; }
+      .success-list > div { grid-template-columns: 84px minmax(0, 1fr); gap: 12px; }
+      .footer__list { grid-template-columns: 1fr; }
+      .footer__bottom { flex-direction: column; align-items: flex-start; }
+      .footer__wordmark { font-size: 27.2vw; }
+    }
+
+    @media (max-width: 480px) {
+      .hero__media { padding: 10px 10px 0; }
+      .hero__photo img { height: 300px; }
+      .hero__caption { padding: 14px 2px 15px; }
+      .price-row { column-gap: 16px; }
+      .price-row__kzt { font-size: 19px; }
+      .calc-row { gap: 12px; }
+      .calc-row__price { font-size: 16px; }
+      .date-btn { min-height: 82px; }
+      .date-btn__num { font-size: 1.75rem; }
+      .booking__panel { padding: 20px 16px; }
+      .calc__summary { padding: 22px 20px; }
+      .footer__wordmark { font-size: 26.8vw; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .js .reveal { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержанию</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="#top" aria-label="БЕЛЫЙ — стоматология, к началу страницы">
+      <span class="brand__name">БЕЛЫЙ</span>
+      <span class="brand__sub">стоматология</span>
+    </a>
+    <nav class="site-nav" aria-label="Основная навигация">
+      <a href="#services">Услуги</a>
+      <a href="#calculator">Калькулятор</a>
+      <a href="#doctors">Врачи</a>
+      <a href="#booking">Запись</a>
+    </nav>
+    <a class="site-phone" href="tel:+77000000000">+7 700 000 00 00</a>
+    <a class="btn btn--primary btn--compact site-header__cta" href="#booking">Записаться</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <h1 class="hero__title reveal" id="hero-title">
+          <span class="line">Стоматология</span>
+          <span class="line">без страха</span>
+        </h1>
+        <div class="hero__body reveal" style="--reveal-delay: 100ms">
+          <p class="hero__lead">Спокойное лечение, понятные цены и врачи, которым доверяют. Алматы, Абая 12.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#booking">Записаться</a>
+            <a class="btn btn--ghost" href="#calculator">Рассчитать лечение</a>
+          </div>
+        </div>
+        <dl class="hero__facts reveal" style="--reveal-delay: 180ms">
+          <div class="hero__fact">
+            <dt>Часы работы</dt>
+            <dd>Пн–Сб, 09:00–19:00</dd>
+          </div>
+          <div class="hero__fact">
+            <dt>Консультация</dt>
+            <dd>5 000 ₸</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="hero__media reveal" style="--reveal-delay: 80ms">
+        <figure class="hero__photo">
+          <img src="assets/img/clinic.jpg" alt="Светлый стоматологический кабинет с креслом, панорамной лампой и большим окном" width="1200" height="800" fetchpriority="high">
+        </figure>
+        <div class="hero__caption">
+          <span>Кабинет клиники</span>
+          <span>Абая, 12</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section services" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 class="section-title" id="services-title">Услуги и цены</h2>
+        <p class="section-intro">Понятный прайс без мелкого шрифта. До начала лечения врач фиксирует план и итоговую сумму, а доллары помогают сверить ориентир.</p>
+      </div>
+      <div class="services__body">
+        <ol class="price-list">
+          <li class="price-row reveal">
+            <div class="price-row__main">
+              <h3 class="price-row__name">Консультация</h3>
+              <p class="price-row__desc">Осмотр, разговор о жалобах и понятный план лечения с ценами до начала работ.</p>
+            </div>
+            <div class="price-row__cost">
+              <span class="price-row__kzt">5&nbsp;000&nbsp;₸</span>
+              <span class="price-row__usd">≈ $9</span>
+            </div>
+          </li>
+          <li class="price-row reveal" style="--reveal-delay: 50ms">
+            <div class="price-row__main">
+              <h3 class="price-row__name">Профгигиена</h3>
+              <p class="price-row__desc">Ультразвуковая чистка, полировка эмали и рекомендации по домашнему уходу.</p>
+            </div>
+            <div class="price-row__cost">
+              <span class="price-row__kzt">25&nbsp;000&nbsp;₸</span>
+              <span class="price-row__usd">≈ $47</span>
+            </div>
+          </li>
+          <li class="price-row reveal" style="--reveal-delay: 100ms">
+            <div class="price-row__main">
+              <h3 class="price-row__name">Лечение кариеса</h3>
+              <p class="price-row__desc">Постановка пломбы из композита с подбором оттенка под вашу эмаль.</p>
+            </div>
+            <div class="price-row__cost">
+              <span class="price-row__kzt">35&nbsp;000&nbsp;₸</span>
+              <span class="price-row__usd">≈ $66</span>
+            </div>
+          </li>
+          <li class="price-row reveal" style="--reveal-delay: 150ms">
+            <div class="price-row__main">
+              <h3 class="price-row__name">Имплантация</h3>
+              <p class="price-row__desc">Установка имплантата с диагностикой и контрольным осмотром после приживления.</p>
+            </div>
+            <div class="price-row__cost">
+              <span class="price-row__kzt">250&nbsp;000&nbsp;₸</span>
+              <span class="price-row__usd">≈ $472</span>
+            </div>
+          </li>
+          <li class="price-row reveal" style="--reveal-delay: 200ms">
+            <div class="price-row__main">
+              <h3 class="price-row__name">Виниры</h3>
+              <p class="price-row__desc">Керамические накладки на передние зубы после цифрового плана улыбки.</p>
+            </div>
+            <div class="price-row__cost">
+              <span class="price-row__kzt">90&nbsp;000&nbsp;₸/зуб</span>
+              <span class="price-row__usd">≈ $170</span>
+            </div>
+          </li>
+          <li class="price-row reveal" style="--reveal-delay: 250ms">
+            <div class="price-row__main">
+              <h3 class="price-row__name">Отбеливание</h3>
+              <p class="price-row__desc">Кабинетное отбеливание эмали за один визит, с защитой дёсен.</p>
+            </div>
+            <div class="price-row__cost">
+              <span class="price-row__kzt">80&nbsp;000&nbsp;₸</span>
+              <span class="price-row__usd">≈ $151</span>
+            </div>
+          </li>
+        </ol>
+        <figure class="services__media reveal" style="--reveal-delay: 140ms">
+          <img src="assets/img/treatment.jpg" alt="Стоматолог осматривает зубы пациентки с помощью зеркала и зонда" width="1200" height="800" loading="lazy">
+          <figcaption class="services__caption">Каждый шаг обсуждаем до начала работы: что делаем, зачем и сколько это стоит.</figcaption>
+        </figure>
+      </div>
+      <p class="services__note reveal">Цены указаны в тенге. Суммы в долларах — ориентир по курсу 530 ₸ за $1; виниры — за один зуб.</p>
+    </div>
+  </section>
+
+  <section class="section section--mint calc" id="calculator" aria-labelledby="calc-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 class="section-title" id="calc-title">Калькулятор лечения</h2>
+        <p class="section-intro">Отметьте услуги, которые планируете, — стоимость пересчитается сразу. Это ориентир, чтобы спокойно обсудить лечение на консультации.</p>
+      </div>
+      <div class="calc__body">
+        <div class="calc__options reveal">
+          <ul class="calc-list" id="calc-list">
+            <li>
+              <label class="calc-row">
+                <input class="check" type="checkbox" value="consult" data-service>
+                <span class="calc-row__title"><span class="calc-row__name">Консультация</span></span>
+                <span class="calc-row__price">5&nbsp;000&nbsp;₸</span>
+              </label>
+            </li>
+            <li>
+              <label class="calc-row">
+                <input class="check" type="checkbox" value="hygiene" data-service>
+                <span class="calc-row__title"><span class="calc-row__name">Профгигиена</span></span>
+                <span class="calc-row__price">25&nbsp;000&nbsp;₸</span>
+              </label>
+            </li>
+            <li>
+              <label class="calc-row">
+                <input class="check" type="checkbox" value="caries" data-service>
+                <span class="calc-row__title"><span class="calc-row__name">Лечение кариеса</span></span>
+                <span class="calc-row__price">35&nbsp;000&nbsp;₸</span>
+              </label>
+            </li>
+            <li>
+              <label class="calc-row">
+                <input class="check" type="checkbox" value="implant" data-service>
+                <span class="calc-row__title"><span class="calc-row__name">Имплантация</span></span>
+                <span class="calc-row__price">250&nbsp;000&nbsp;₸</span>
+              </label>
+            </li>
+            <li>
+              <label class="calc-row">
+                <input class="check" type="checkbox" value="veneers" data-service>
+                <span class="calc-row__title">
+                  <span class="calc-row__name">Виниры</span>
+                  <span class="calc-row__unit">за 1 зуб</span>
+                </span>
+                <span class="calc-row__price">90&nbsp;000&nbsp;₸</span>
+              </label>
+            </li>
+            <li>
+              <label class="calc-row">
+                <input class="check" type="checkbox" value="whitening" data-service>
+                <span class="calc-row__title"><span class="calc-row__name">Отбеливание</span></span>
+                <span class="calc-row__price">80&nbsp;000&nbsp;₸</span>
+              </label>
+            </li>
+          </ul>
+        </div>
+        <aside class="calc__summary reveal" style="--reveal-delay: 140ms" aria-labelledby="calc-summary-title">
+          <div class="calc-summary__top">
+            <h3 class="calc-summary__title" id="calc-summary-title">Ваш расчёт</h3>
+            <span class="calc-summary__count" id="calc-count">Выбрано: 0 из 6</span>
+          </div>
+          <div class="calc-summary__total" aria-live="polite" aria-atomic="true">
+            <span class="calc-summary__label">Итого</span>
+            <div class="calc-summary__amount">
+              <span class="calc-summary__num" id="calc-total-num">0</span>
+              <span class="calc-summary__unit">₸</span>
+            </div>
+            <p class="calc-summary__usd" id="calc-total-usd">≈ $0</p>
+          </div>
+          <div class="calc-summary__breakdown-wrap">
+            <p class="calc-summary__empty" id="calc-empty">Отметьте одну или несколько услуг — здесь появится расшифровка расчёта.</p>
+            <ul class="calc-summary__breakdown" id="calc-breakdown" hidden></ul>
+          </div>
+          <p class="calc-summary__note">Примерная стоимость, не оферта. Виниры и имплантация считаются за одну единицу.</p>
+          <button class="btn btn--primary calc-summary__btn" id="calc-book" type="button">Записаться с этим расчётом</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section doctors" id="doctors" aria-labelledby="doctors-title">
+    <div class="wrap doctors__grid">
+      <figure class="doctors__media reveal">
+        <div class="doctors__photo">
+          <img src="assets/img/doctor.jpg" alt="Врач рассматривает рентгеновский снимок челюсти на экране" width="1200" height="800" loading="lazy">
+        </div>
+        <figcaption class="doctors__caption">Разбор снимка перед планом лечения</figcaption>
+      </figure>
+      <div class="doctors__content">
+        <h2 class="section-title doctors__title reveal" id="doctors-title">Врачи, которым доверяют</h2>
+        <p class="doctors__lead reveal" style="--reveal-delay: 80ms">Три специалиста с разным опытом: терапия и ортопедия, хирургия и имплантация, ортодонтия. Вы заранее знаете, кто будет вести лечение.</p>
+        <ul class="doctors__list">
+          <li class="doctor reveal" style="--reveal-delay: 120ms">
+            <h3 class="doctor__name">Анна Верещагина</h3>
+            <p class="doctor__meta">Терапевт-ортопед <span class="doctor__sep" aria-hidden="true">·</span> <span class="doctor__years">14 лет практики</span></p>
+          </li>
+          <li class="doctor reveal" style="--reveal-delay: 190ms">
+            <h3 class="doctor__name">Данияр Сапаров</h3>
+            <p class="doctor__meta">Имплантолог-хирург <span class="doctor__sep" aria-hidden="true">·</span> <span class="doctor__years">11 лет практики</span></p>
+          </li>
+          <li class="doctor reveal" style="--reveal-delay: 260ms">
+            <h3 class="doctor__name">Мария Ким</h3>
+            <p class="doctor__meta">Ортодонт <span class="doctor__sep" aria-hidden="true">·</span> <span class="doctor__years">9 лет практики</span></p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section booking" id="booking" aria-labelledby="booking-title">
+    <div class="wrap booking__grid">
+      <div class="booking__intro reveal">
+        <h2 class="section-title booking__title" id="booking-title" tabindex="-1">Запись на приём</h2>
+        <p class="booking__lead">Выберите услугу, врача и удобное время. Запись демонстрационная: данные не отправляются и не сохраняются.</p>
+        <noscript>
+          <p class="booking__noscript">Для онлайн-записи включите JavaScript или позвоните по телефону <a href="tel:+77000000000">+7 700 000 00 00</a>.</p>
+        </noscript>
+      </div>
+
+      <figure class="booking__figure reveal" style="--reveal-delay: 140ms">
+        <img src="assets/img/reception.jpg" alt="Стоматологический кабинет с оранжевым креслом, панорамной лампой и окном" width="1200" height="800" loading="lazy">
+        <figcaption class="booking__caption">Кабинет клиники «БЕЛЫЙ»</figcaption>
+      </figure>
+
+      <div class="booking__panel reveal" style="--reveal-delay: 80ms">
+        <div class="booking__view" id="booking-view">
+          <form class="booking-form" id="booking-form" novalidate>
+            <ol class="stepper" aria-label="Этапы записи">
+              <li class="stepper__item is-active" data-step="1" aria-current="step">
+                <span class="stepper__num" aria-hidden="true">1</span>
+                <span class="stepper__label">Услуга</span>
+              </li>
+              <li class="stepper__item" data-step="2">
+                <span class="stepper__num" aria-hidden="true">2</span>
+                <span class="stepper__label">Время</span>
+              </li>
+              <li class="stepper__item" data-step="3">
+                <span class="stepper__num" aria-hidden="true">3</span>
+                <span class="stepper__label">Контакты</span>
+              </li>
+            </ol>
+
+            <div class="step-panel" data-panel="1">
+              <h3 class="step-heading">Выберите услугу</h3>
+              <p class="step-lead">Можно выбрать одну или несколько услуг — администратор уточнит длительность визита.</p>
+              <fieldset class="form-fieldset" id="fs-services" aria-describedby="err-services">
+                <legend class="sr-only">Услуги</legend>
+                <div class="booking-services" id="booking-services">
+                  <label class="booking-service">
+                    <input class="check" type="checkbox" value="consult" data-booking-service>
+                    <span class="booking-service__name">Консультация</span>
+                    <span class="booking-service__price">5&nbsp;000&nbsp;₸</span>
+                  </label>
+                  <label class="booking-service">
+                    <input class="check" type="checkbox" value="hygiene" data-booking-service>
+                    <span class="booking-service__name">Профгигиена</span>
+                    <span class="booking-service__price">25&nbsp;000&nbsp;₸</span>
+                  </label>
+                  <label class="booking-service">
+                    <input class="check" type="checkbox" value="caries" data-booking-service>
+                    <span class="booking-service__name">Лечение кариеса</span>
+                    <span class="booking-service__price">35&nbsp;000&nbsp;₸</span>
+                  </label>
+                  <label class="booking-service">
+                    <input class="check" type="checkbox" value="implant" data-booking-service>
+                    <span class="booking-service__name">Имплантация</span>
+                    <span class="booking-service__price">250&nbsp;000&nbsp;₸</span>
+                  </label>
+                  <label class="booking-service">
+                    <input class="check" type="checkbox" value="veneers" data-booking-service>
+                    <span class="booking-service__name">Виниры</span>
+                    <span class="booking-service__price">90&nbsp;000&nbsp;₸</span>
+                  </label>
+                  <label class="booking-service">
+                    <input class="check" type="checkbox" value="whitening" data-booking-service>
+                    <span class="booking-service__name">Отбеливание</span>
+                    <span class="booking-service__price">80&nbsp;000&nbsp;₸</span>
+                  </label>
+                </div>
+                <p class="error" id="err-services" role="alert" hidden>Выберите хотя бы одну услугу.</p>
+              </fieldset>
+              <div class="step-actions">
+                <button class="btn btn--primary" type="button" data-next="1">Далее</button>
+              </div>
+            </div>
+
+            <div class="step-panel" data-panel="2" hidden>
+              <h3 class="step-heading">Врач, дата и время</h3>
+              <fieldset class="form-fieldset" id="fs-doctor" aria-describedby="err-doctor">
+                <legend class="field-label">Врач</legend>
+                <div class="doctor-list">
+                  <label class="doctor-option">
+                    <input class="radio" type="radio" name="booking-doctor" value="vereshchagina">
+                    <span class="doctor-option__text">
+                      <span class="doctor-option__name">Анна Верещагина</span>
+                      <span class="doctor-option__meta">Терапевт-ортопед · 14 лет</span>
+                    </span>
+                  </label>
+                  <label class="doctor-option">
+                    <input class="radio" type="radio" name="booking-doctor" value="saparov">
+                    <span class="doctor-option__text">
+                      <span class="doctor-option__name">Данияр Сапаров</span>
+                      <span class="doctor-option__meta">Имплантолог-хирург · 11 лет</span>
+                    </span>
+                  </label>
+                  <label class="doctor-option">
+                    <input class="radio" type="radio" name="booking-doctor" value="kim">
+                    <span class="doctor-option__text">
+                      <span class="doctor-option__name">Мария Ким</span>
+                      <span class="doctor-option__meta">Ортодонт · 9 лет</span>
+                    </span>
+                  </label>
+                </div>
+                <p class="error" id="err-doctor" role="alert" hidden>Выберите врача.</p>
+              </fieldset>
+
+              <fieldset class="form-fieldset" id="fs-date" aria-describedby="date-hint err-date">
+                <legend class="field-label">Дата</legend>
+                <p class="field-hint" id="date-hint">Ближайшие семь дней, кроме воскресенья.</p>
+                <div class="date-grid" id="date-options"></div>
+                <p class="error" id="err-date" role="alert" hidden>Выберите дату приёма.</p>
+              </fieldset>
+
+              <fieldset class="form-fieldset" id="fs-time" aria-describedby="time-hint err-time">
+                <legend class="field-label">Время</legend>
+                <p class="field-hint" id="time-hint">С 09:00 до 18:00, шаг — один час.</p>
+                <div class="time-grid" id="time-options">
+                  <button class="slot-btn" type="button" data-time="09:00" aria-pressed="false">09:00</button>
+                  <button class="slot-btn" type="button" data-time="10:00" aria-pressed="false">10:00</button>
+                  <button class="slot-btn" type="button" data-time="11:00" aria-pressed="false">11:00</button>
+                  <button class="slot-btn" type="button" data-time="12:00" aria-pressed="false">12:00</button>
+                  <button class="slot-btn" type="button" data-time="13:00" aria-pressed="false">13:00</button>
+                  <button class="slot-btn" type="button" data-time="14:00" aria-pressed="false">14:00</button>
+                  <button class="slot-btn" type="button" data-time="15:00" aria-pressed="false">15:00</button>
+                  <button class="slot-btn" type="button" data-time="16:00" aria-pressed="false">16:00</button>
+                  <button class="slot-btn" type="button" data-time="17:00" aria-pressed="false">17:00</button>
+                  <button class="slot-btn" type="button" data-time="18:00" aria-pressed="false">18:00</button>
+                </div>
+                <p class="error" id="err-time" role="alert" hidden>Выберите время приёма.</p>
+              </fieldset>
+
+              <div class="step-actions">
+                <button class="btn btn--ghost" type="button" data-prev="2">Назад</button>
+                <button class="btn btn--primary" type="button" data-next="2">Далее</button>
+              </div>
+            </div>
+
+            <div class="step-panel" data-panel="3" hidden>
+              <h3 class="step-heading">Контактные данные</h3>
+              <div class="booking-recap" aria-label="Выбранная запись">
+                <p><span class="booking-recap__key">Услуги</span><span id="recap-services">—</span></p>
+                <p><span class="booking-recap__key">Врач</span><span id="recap-doctor">—</span></p>
+                <p><span class="booking-recap__key">Когда</span><span id="recap-when">—</span></p>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="book-name">Имя</label>
+                <input class="input" id="book-name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" aria-describedby="err-name">
+                <p class="error" id="err-name" role="alert" hidden>Укажите имя.</p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="book-phone">Телефон</label>
+                <input class="input" id="book-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 700 000 00 00" aria-describedby="err-phone">
+                <p class="error" id="err-phone" role="alert" hidden>Укажите телефон.</p>
+              </div>
+              <div class="consent-wrap">
+                <label class="consent" for="book-consent">
+                  <input class="check" id="book-consent" name="consent" type="checkbox" aria-describedby="err-consent">
+                  <span>Согласен на обработку персональных данных для записи на приём.</span>
+                </label>
+                <p class="error" id="err-consent" role="alert" hidden>Нужно согласие на обработку данных.</p>
+              </div>
+              <p class="form-note">Демо-режим: данные остаются в браузере и никуда не отправляются.</p>
+              <div class="step-actions">
+                <button class="btn btn--ghost" type="button" data-prev="3">Назад</button>
+                <button class="btn btn--primary" type="submit">Отправить</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="booking-success" id="booking-success" role="region" aria-labelledby="success-title" hidden>
+          <h3 class="booking-success__title" id="success-title" tabindex="-1">Заявка принята (демо)</h3>
+          <p class="booking-success__lead">Вот выбранная запись. Это демонстрация: заявка никуда не отправлена, звонка не будет.</p>
+          <dl class="success-list">
+            <div><dt>Услуги</dt><dd id="success-services"></dd></div>
+            <div><dt>Врач</dt><dd><span id="success-doctor"></span><span class="success-list__meta" id="success-doctor-role"></span></dd></div>
+            <div><dt>Дата</dt><dd id="success-date"></dd></div>
+            <div><dt>Время</dt><dd id="success-time"></dd></div>
+          </dl>
+          <button class="btn btn--primary" type="button" id="new-booking">Новая запись</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="contacts" aria-labelledby="contacts-title">
+  <div class="wrap">
+    <div class="footer__contacts">
+      <div class="footer__head">
+        <h2 class="footer__title" id="contacts-title">Контакты</h2>
+        <p class="footer__lead">Приходите на консультацию или позвоните — администратор подберёт удобное время.</p>
+      </div>
+      <dl class="footer__list">
+        <div class="footer__item">
+          <dt>Адрес</dt>
+          <dd>Алматы, ул. Абая, 12 <span>(демо)</span></dd>
+        </div>
+        <div class="footer__item">
+          <dt>Часы работы</dt>
+          <dd>Пн–Сб, 09:00–19:00</dd>
+        </div>
+        <div class="footer__item">
+          <dt>Телефон</dt>
+          <dd><a href="tel:+77000000000">+7 700 000 00 00</a></dd>
+        </div>
+        <div class="footer__item">
+          <dt>Почта</dt>
+          <dd><a href="mailto:hello@belyy-demo.kz">hello@belyy-demo.kz</a></dd>
+        </div>
+      </dl>
+    </div>
+    <p class="footer__wordmark" aria-hidden="true">БЕЛЫЙ</p>
+    <div class="footer__bottom">
+      <p class="footer__legal">© 2026 БЕЛЫЙ — демо-проект портфолио. Цены и услуги — образец для показа дизайна. Демо-фото: Unsplash.</p>
+      <a class="footer__back" href="../">← Все проекты</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nbsp = '\u00A0';
+
+  function scrollMode() {
+    return reduceMotion ? 'auto' : 'smooth';
+  }
+
+  function formatNumber(value) {
+    return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, nbsp);
+  }
+
+  function formatTenge(value) {
+    return formatNumber(value) + nbsp + '₸';
+  }
+
+  /* Scroll reveals: content stays visible when JavaScript is unavailable. */
+  if (root.classList.contains('js')) {
+    var revealItems = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+    if ('IntersectionObserver' in window) {
+      var revealObserver = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+      revealItems.forEach(function (item) {
+        revealObserver.observe(item);
+      });
+    } else {
+      revealItems.forEach(function (item) {
+        item.classList.add('is-visible');
+      });
+    }
+  }
+
+  var SERVICES = {
+    consult: { name: 'Консультация', price: 5000 },
+    hygiene: { name: 'Профгигиена', price: 25000 },
+    caries: { name: 'Лечение кариеса', price: 35000 },
+    implant: { name: 'Имплантация', price: 250000 },
+    veneers: { name: 'Виниры', price: 90000, unit: 'за 1 зуб' },
+    whitening: { name: 'Отбеливание', price: 80000 }
+  };
+
+  var DOCTORS = {
+    vereshchagina: { name: 'Анна Верещагина', role: 'Терапевт-ортопед' },
+    saparov: { name: 'Данияр Сапаров', role: 'Имплантолог-хирург' },
+    kim: { name: 'Мария Ким', role: 'Ортодонт' }
+  };
+
+  var USD_RATE = 530;
+
+  /* Calculator */
+  var calcInputs = Array.prototype.slice.call(document.querySelectorAll('#calc-list input[data-service]'));
+  var calcTotalNum = document.getElementById('calc-total-num');
+  var calcTotalUsd = document.getElementById('calc-total-usd');
+  var calcCount = document.getElementById('calc-count');
+  var calcBreakdown = document.getElementById('calc-breakdown');
+  var calcEmpty = document.getElementById('calc-empty');
+
+  function getCalcSelection() {
+    return calcInputs.filter(function (input) {
+      return input.checked;
+    }).map(function (input) {
+      return input.value;
+    });
+  }
+
+  function updateCalculator() {
+    var selected = getCalcSelection();
+    var total = 0;
+
+    selected.forEach(function (id) {
+      if (SERVICES[id]) total += SERVICES[id].price;
+    });
+
+    calcTotalNum.textContent = formatNumber(total);
+    calcTotalUsd.textContent = '≈ $' + Math.round(total / USD_RATE);
+    calcCount.textContent = 'Выбрано: ' + selected.length + ' из ' + calcInputs.length;
+    calcBreakdown.textContent = '';
+
+    calcInputs.forEach(function (input) {
+      var row = input.closest('.calc-row');
+      if (row) row.classList.toggle('is-selected', input.checked);
+    });
+
+    if (!selected.length) {
+      calcEmpty.hidden = false;
+      calcBreakdown.hidden = true;
+      return;
+    }
+
+    calcEmpty.hidden = true;
+    calcBreakdown.hidden = false;
+    selected.forEach(function (id) {
+      var service = SERVICES[id];
+      var item = document.createElement('li');
+      var name = document.createElement('span');
+      var price = document.createElement('span');
+      name.textContent = service.name + (service.unit ? ' (' + service.unit + ')' : '');
+      price.textContent = formatTenge(service.price);
+      item.appendChild(name);
+      item.appendChild(price);
+      calcBreakdown.appendChild(item);
+    });
+  }
+
+  calcInputs.forEach(function (input) {
+    input.addEventListener('change', updateCalculator);
+  });
+  updateCalculator();
+
+  /* Booking */
+  var bookingForm = document.getElementById('booking-form');
+  var bookingView = document.getElementById('booking-view');
+  var successPanel = document.getElementById('booking-success');
+  var successTitle = document.getElementById('success-title');
+  var newBookingButton = document.getElementById('new-booking');
+  var bookingTitle = document.getElementById('booking-title');
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.stepper__item'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.step-panel'));
+
+  var fsServices = document.getElementById('fs-services');
+  var fsDoctor = document.getElementById('fs-doctor');
+  var fsDate = document.getElementById('fs-date');
+  var fsTime = document.getElementById('fs-time');
+  var errServices = document.getElementById('err-services');
+  var errDoctor = document.getElementById('err-doctor');
+  var errDate = document.getElementById('err-date');
+  var errTime = document.getElementById('err-time');
+
+  var bookingServiceInputs = Array.prototype.slice.call(document.querySelectorAll('input[data-booking-service]'));
+  var doctorRadios = Array.prototype.slice.call(document.querySelectorAll('input[name="booking-doctor"]'));
+  var dateOptions = document.getElementById('date-options');
+  var timeOptions = document.getElementById('time-options');
+  var timeButtons = Array.prototype.slice.call(timeOptions.querySelectorAll('.slot-btn'));
+  var doctorOptions = Array.prototype.slice.call(document.querySelectorAll('.doctor-option'));
+
+  var nameInput = document.getElementById('book-name');
+  var phoneInput = document.getElementById('book-phone');
+  var consentInput = document.getElementById('book-consent');
+  var errName = document.getElementById('err-name');
+  var errPhone = document.getElementById('err-phone');
+  var errConsent = document.getElementById('err-consent');
+
+  var recapServices = document.getElementById('recap-services');
+  var recapDoctor = document.getElementById('recap-doctor');
+  var recapWhen = document.getElementById('recap-when');
+  var successServices = document.getElementById('success-services');
+  var successDoctor = document.getElementById('success-doctor');
+  var successDoctorRole = document.getElementById('success-doctor-role');
+  var successDate = document.getElementById('success-date');
+  var successTime = document.getElementById('success-time');
+
+  var WEEKDAYS_SHORT = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+  var WEEKDAYS_LONG = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
+  var MONTHS_SHORT = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+  var MONTHS_LONG = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+
+  var booking = {
+    step: 1,
+    services: new Set(),
+    doctor: null,
+    dateKey: null,
+    dateLabel: null,
+    time: null
+  };
+
+  function pad2(value) {
+    return value < 10 ? '0' + value : String(value);
+  }
+
+  function dateKey(date) {
+    return date.getFullYear() + '-' + pad2(date.getMonth() + 1) + '-' + pad2(date.getDate());
+  }
+
+  function formatDateLong(date) {
+    return WEEKDAYS_LONG[date.getDay()] + ', ' + date.getDate() + ' ' + MONTHS_LONG[date.getMonth()];
+  }
+
+  function getAvailableDates() {
+    var dates = [];
+    var date = new Date();
+    date.setHours(12, 0, 0, 0);
+    date.setDate(date.getDate() + 1);
+
+    while (dates.length < 7) {
+      if (date.getDay() !== 0) {
+        dates.push(new Date(date));
+      }
+      date.setDate(date.getDate() + 1);
+    }
+
+    return dates;
+  }
+
+  function setErrorState(fieldset, error) {
+    if (fieldset) fieldset.classList.remove('has-error');
+    if (error) error.hidden = true;
+  }
+
+  function setInputError(input, error, message) {
+    if (message) {
+      error.textContent = message;
+      error.hidden = false;
+      input.setAttribute('aria-invalid', 'true');
+    } else {
+      error.hidden = true;
+      input.removeAttribute('aria-invalid');
+    }
+  }
+
+  function clearBookingErrors() {
+    setErrorState(fsServices, errServices);
+    setErrorState(fsDoctor, errDoctor);
+    setErrorState(fsDate, errDate);
+    setErrorState(fsTime, errTime);
+    setInputError(nameInput, errName, '');
+    setInputError(phoneInput, errPhone, '');
+    errConsent.hidden = true;
+    consentInput.removeAttribute('aria-invalid');
+  }
+
+  function updateServiceSelection() {
+    booking.services = new Set();
+    bookingServiceInputs.forEach(function (input) {
+      if (input.checked) booking.services.add(input.value);
+      var option = input.closest('.booking-service');
+      if (option) option.classList.toggle('is-selected', input.checked);
+    });
+  }
+
+  function updateDoctorSelection() {
+    booking.doctor = null;
+    doctorRadios.forEach(function (radio) {
+      if (radio.checked) booking.doctor = radio.value;
+      var option = radio.closest('.doctor-option');
+      if (option) option.classList.toggle('is-selected', radio.checked);
+    });
+  }
+
+  function syncDateButtons() {
+    Array.prototype.slice.call(dateOptions.querySelectorAll('.date-btn')).forEach(function (button) {
+      button.setAttribute('aria-pressed', button.getAttribute('data-date') === booking.dateKey ? 'true' : 'false');
+    });
+  }
+
+  function renderDates(clearSelection) {
+    dateOptions.textContent = '';
+    if (clearSelection) {
+      booking.dateKey = null;
+      booking.dateLabel = null;
+    }
+
+    getAvailableDates().forEach(function (date) {
+      var key = dateKey(date);
+      var label = formatDateLong(date);
+      var button = document.createElement('button');
+      var weekday = document.createElement('span');
+      var day = document.createElement('span');
+      var month = document.createElement('span');
+
+      button.type = 'button';
+      button.className = 'date-btn';
+      button.setAttribute('data-date', key);
+      button.setAttribute('data-label', label);
+      button.setAttribute('aria-label', label);
+      button.setAttribute('aria-pressed', 'false');
+
+      weekday.className = 'date-btn__dow';
+      weekday.textContent = WEEKDAYS_SHORT[date.getDay()];
+      day.className = 'date-btn__num';
+      day.textContent = String(date.getDate());
+      month.className = 'date-btn__mon';
+      month.textContent = MONTHS_SHORT[date.getMonth()];
+
+      button.appendChild(weekday);
+      button.appendChild(day);
+      button.appendChild(month);
+
+      button.addEventListener('click', function () {
+        booking.dateKey = button.getAttribute('data-date');
+        booking.dateLabel = button.getAttribute('data-label');
+        syncDateButtons();
+        setErrorState(fsDate, errDate);
+        updateRecap();
+      });
+
+      dateOptions.appendChild(button);
+    });
+
+    syncDateButtons();
+  }
+
+  function syncTimeButtons() {
+    timeButtons.forEach(function (button) {
+      button.setAttribute('aria-pressed', button.getAttribute('data-time') === booking.time ? 'true' : 'false');
+    });
+  }
+
+  function updateRecap() {
+    var serviceNames = [];
+    booking.services.forEach(function (id) {
+      if (SERVICES[id]) serviceNames.push(SERVICES[id].name);
+    });
+
+    var doctor = booking.doctor ? DOCTORS[booking.doctor] : null;
+    var when = booking.dateLabel || '';
+
+    if (booking.time) {
+      when = when ? when + ', ' + booking.time : booking.time;
+    }
+
+    recapServices.textContent = serviceNames.length ? serviceNames.join(', ') : '—';
+    recapDoctor.textContent = doctor ? doctor.name + ' · ' + doctor.role : '—';
+    recapWhen.textContent = when || '—';
+  }
+
+  function setStep(step, focusHeading) {
+    booking.step = step;
+
+    panels.forEach(function (panel) {
+      panel.hidden = Number(panel.getAttribute('data-panel')) !== step;
+    });
+
+    steps.forEach(function (item) {
+      var number = Number(item.getAttribute('data-step'));
+      item.classList.toggle('is-active', number === step);
+      item.classList.toggle('is-done', number < step);
+      if (number === step) {
+        item.setAttribute('aria-current', 'step');
+      } else {
+        item.removeAttribute('aria-current');
+      }
+    });
+
+    updateRecap();
+
+    if (focusHeading) {
+      var activePanel = panels.filter(function (panel) {
+        return Number(panel.getAttribute('data-panel')) === step;
+      })[0];
+      var heading = activePanel ? activePanel.querySelector('.step-heading') : null;
+      if (heading) {
+        heading.setAttribute('tabindex', '-1');
+        heading.focus();
+      }
+    }
+  }
+
+  function validateStepTwo() {
+    var valid = true;
+    var firstInvalid = null;
+
+    if (!booking.doctor) {
+      errDoctor.hidden = false;
+      fsDoctor.classList.add('has-error');
+      valid = false;
+      firstInvalid = firstInvalid || doctorRadios[0];
+    } else {
+      setErrorState(fsDoctor, errDoctor);
+    }
+
+    if (!booking.dateKey) {
+      errDate.hidden = false;
+      fsDate.classList.add('has-error');
+      valid = false;
+      firstInvalid = firstInvalid || dateOptions.querySelector('.date-btn');
+    } else {
+      setErrorState(fsDate, errDate);
+    }
+
+    if (!booking.time) {
+      errTime.hidden = false;
+      fsTime.classList.add('has-error');
+      valid = false;
+      firstInvalid = firstInvalid || timeButtons[0];
+    } else {
+      setErrorState(fsTime, errTime);
+    }
+
+    if (firstInvalid) firstInvalid.focus();
+    return valid;
+  }
+
+  function nameIsValid() {
+    return nameInput.value.trim().length >= 2;
+  }
+
+  function phoneIsValid() {
+    var digits = phoneInput.value.replace(/\D/g, '');
+    return digits.length >= 10 && digits.length <= 15;
+  }
+
+  function validateContactFields() {
+    var valid = true;
+    var firstInvalid = null;
+
+    if (!nameIsValid()) {
+      setInputError(nameInput, errName, nameInput.value.trim() ? 'Имя должно содержать хотя бы 2 буквы.' : 'Укажите имя.');
+      valid = false;
+      firstInvalid = firstInvalid || nameInput;
+    } else {
+      setInputError(nameInput, errName, '');
+    }
+
+    if (!phoneInput.value.trim()) {
+      setInputError(phoneInput, errPhone, 'Укажите телефон.');
+      valid = false;
+      firstInvalid = firstInvalid || phoneInput;
+    } else if (!phoneIsValid()) {
+      setInputError(phoneInput, errPhone, 'Проверьте номер: нужно от 10 до 15 цифр.');
+      valid = false;
+      firstInvalid = firstInvalid || phoneInput;
+    } else {
+      setInputError(phoneInput, errPhone, '');
+    }
+
+    if (!consentInput.checked) {
+      errConsent.hidden = false;
+      consentInput.setAttribute('aria-invalid', 'true');
+      valid = false;
+      firstInvalid = firstInvalid || consentInput;
+    } else {
+      errConsent.hidden = true;
+      consentInput.removeAttribute('aria-invalid');
+    }
+
+    if (firstInvalid) firstInvalid.focus();
+    return valid;
+  }
+
+  function resetBookingState() {
+    bookingForm.reset();
+    booking.services = new Set();
+    booking.doctor = null;
+    booking.dateKey = null;
+    booking.dateLabel = null;
+    booking.time = null;
+
+    bookingServiceInputs.forEach(function (input) {
+      var option = input.closest('.booking-service');
+      if (option) option.classList.remove('is-selected');
+    });
+    doctorOptions.forEach(function (option) {
+      option.classList.remove('is-selected');
+    });
+    syncTimeButtons();
+    clearBookingErrors();
+    renderDates(true);
+    successPanel.hidden = true;
+    bookingView.hidden = false;
+    updateRecap();
+  }
+
+  bookingServiceInputs.forEach(function (input) {
+    input.addEventListener('change', function () {
+      updateServiceSelection();
+      setErrorState(fsServices, errServices);
+      updateRecap();
+    });
+  });
+
+  doctorRadios.forEach(function (radio) {
+    radio.addEventListener('change', function () {
+      updateDoctorSelection();
+      setErrorState(fsDoctor, errDoctor);
+      updateRecap();
+    });
+  });
+
+  timeButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      booking.time = button.getAttribute('data-time');
+      syncTimeButtons();
+      setErrorState(fsTime, errTime);
+      updateRecap();
+    });
+  });
+
+  Array.prototype.slice.call(document.querySelectorAll('[data-next]')).forEach(function (button) {
+    button.addEventListener('click', function () {
+      var next = Number(button.getAttribute('data-next'));
+
+      if (next === 1) {
+        if (!booking.services.size) {
+          errServices.hidden = false;
+          fsServices.classList.add('has-error');
+          if (bookingServiceInputs[0]) bookingServiceInputs[0].focus();
+          return;
+        }
+        setErrorState(fsServices, errServices);
+        setStep(2, true);
+        return;
+      }
+
+      if (next === 2 && validateStepTwo()) {
+        setStep(3, true);
+      }
+    });
+  });
+
+  Array.prototype.slice.call(document.querySelectorAll('[data-prev]')).forEach(function (button) {
+    button.addEventListener('click', function () {
+      var previous = Number(button.getAttribute('data-prev'));
+      setStep(previous === 2 ? 1 : 2, true);
+    });
+  });
+
+  nameInput.addEventListener('input', function () {
+    if (!errName.hidden && nameIsValid()) setInputError(nameInput, errName, '');
+  });
+
+  phoneInput.addEventListener('input', function () {
+    if (!errPhone.hidden && phoneIsValid()) setInputError(phoneInput, errPhone, '');
+  });
+
+  consentInput.addEventListener('change', function () {
+    if (consentInput.checked) {
+      errConsent.hidden = true;
+      consentInput.removeAttribute('aria-invalid');
+    }
+  });
+
+  bookingForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (booking.step !== 3 || !validateContactFields()) return;
+
+    var serviceNames = [];
+    booking.services.forEach(function (id) {
+      if (!SERVICES[id]) return;
+      serviceNames.push(SERVICES[id].name + (SERVICES[id].unit ? ' (' + SERVICES[id].unit + ')' : ''));
+    });
+
+    var doctor = DOCTORS[booking.doctor];
+
+    successServices.textContent = serviceNames.join(', ');
+    successDoctor.textContent = doctor ? doctor.name : '—';
+    successDoctorRole.textContent = doctor ? doctor.role : '';
+    successDate.textContent = booking.dateLabel || '—';
+    successTime.textContent = booking.time || '—';
+
+    bookingView.hidden = true;
+    successPanel.hidden = false;
+    successTitle.focus();
+  });
+
+  newBookingButton.addEventListener('click', function () {
+    resetBookingState();
+    setStep(1, true);
+  });
+
+  document.getElementById('calc-book').addEventListener('click', function () {
+    var selected = getCalcSelection();
+
+    resetBookingState();
+    bookingServiceInputs.forEach(function (input) {
+      input.checked = selected.indexOf(input.value) !== -1;
+    });
+    updateServiceSelection();
+    setStep(1, false);
+    updateRecap();
+
+    try {
+      bookingTitle.focus({ preventScroll: true });
+    } catch (error) {
+      bookingTitle.focus();
+    }
+
+    document.getElementById('booking').scrollIntoView({ behavior: scrollMode(), block: 'start' });
+  });
+
+  renderDates(true);
+  updateRecap();
+})();
+</script>
+<style>
+  /* hero: журнальная обложка — широкий кадр, заголовок заходит на фото снизу */
+  .hero{padding-top:clamp(8px,1vw,16px)}
+  .hero__grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);align-items:start}
+  .hero__media{grid-column:1/-1;grid-row:1;padding:0;background:transparent}
+  .hero__photo img{height:clamp(320px,44vw,600px);object-position:50% 55%}
+  .hero__caption{padding:14px 0 0}
+  .hero__copy{grid-column:1/span 8;grid-row:2;position:relative;z-index:2;margin-top:calc(clamp(46px,7vw,120px) * -1);padding:clamp(20px,3.2vw,44px) clamp(18px,3.6vw,56px) 0 0;background:var(--bg)}
+  .hero__title{font-size:clamp(3rem,8.1vw,7.4rem);line-height:.82}
+  .hero__body{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,64px);margin-top:clamp(24px,3vw,40px);align-items:end}
+  .hero__lead{margin-bottom:0;max-width:46ch}
+  .hero__actions{flex-direction:column;align-items:stretch;gap:10px}
+  .hero__facts{grid-template-columns:repeat(2,minmax(0,1fr));justify-content:start;gap:18px 48px;margin-top:clamp(24px,3vw,40px)}
+  @media(max-width:900px){
+    .hero__media{grid-column:1/-1;grid-row:1}
+    .hero__photo img{height:clamp(260px,64vw,420px)}
+    .hero__copy{grid-column:1/-1;grid-row:2;margin-top:-26px;padding:18px 18px 0 0}
+    .hero__body{grid-template-columns:1fr;gap:22px;margin-top:22px}
+    .hero__actions{flex-direction:row;flex-wrap:wrap}
+    .hero__facts{margin-top:26px}
+  }
+</style>
+</body>
+</html>

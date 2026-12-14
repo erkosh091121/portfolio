@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ПУЛЬС — фитнес-студия в Алматы (демо)</title>
+<meta name="description" content="ПУЛЬС — демо-лендинг фитнес-студии в Алматы: групповые тренировки, расписание, тренеры и абонементы. Первое занятие — 3 500 ₸.">
+<meta name="theme-color" content="#0A0A0A">
+<meta property="og:title" content="ПУЛЬС — фитнес-студия в Алматы">
+<meta property="og:description" content="Групповые тренировки и функционал. Первое занятие — 3 500 ₸, без абонемента.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0A0A;
+  --ink:#F5F5F0;
+  --lime:#D8FF3E;
+  --surface:#1C1C1C;
+  --muted:#A3A39B;
+  --line:#2E2E2E;
+  --line-strong:#3D3D3D;
+  --pad:clamp(20px,4.4vw,64px);
+  --container:1440px;
+  --font-display:"Unbounded","Arial Black",Impact,sans-serif;
+  --font-body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-gutter:stable}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font-body);font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;overflow-x:clip;
+}
+body.is-locked{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{border-radius:0}
+[hidden]{display:none!important}
+p,h1,h2,h3,h4{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+::selection{background:var(--lime);color:#0A0A0A}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.container{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:var(--pad)}
+.sr-only{
+  position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+.skip-link{
+  position:fixed;top:12px;left:12px;z-index:400;transform:translateY(-160%);
+  background:var(--lime);color:#0A0A0A;padding:12px 18px;font-weight:600;font-size:14px;
+}
+.skip-link:focus{transform:none}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:52px;padding:14px 24px;border:1px solid transparent;border-radius:0;
+  font-family:var(--font-body);font-size:13px;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;cursor:pointer;
+  transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease);
+}
+.btn:hover{transform:translateY(-1px)}
+.btn svg{width:15px;height:15px;flex:none}
+.btn--lime{background:var(--lime);color:#0A0A0A}
+.btn--lime:hover{background:var(--ink);color:#0A0A0A}
+.btn--lime:focus-visible{outline-color:var(--ink)}
+.btn--ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.btn--ghost:hover{border-color:var(--lime);color:var(--lime)}
+.btn--outline-lime{background:transparent;color:var(--lime);border-color:var(--lime)}
+.btn--outline-lime:hover{background:var(--lime);color:#0A0A0A}
+.btn--dark{background:#0A0A0A;color:var(--lime);border-color:#0A0A0A}
+.btn--dark:hover{background:var(--surface);color:var(--lime);border-color:var(--surface)}
+.btn--dark:focus-visible{outline-color:#0A0A0A}
+.btn--sm{min-height:42px;padding:10px 16px;font-size:11px}
+.btn--wide{width:100%}
+
+/* ---------- header ---------- */
+.site-header{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:78px}
+.brand{display:flex;flex-direction:column;gap:2px;line-height:1;flex:none}
+.brand__name{font-family:var(--font-display);font-weight:800;font-size:24px;line-height:1;letter-spacing:-.045em}
+.brand__name .dot{color:var(--lime)}
+.brand__sub{font-size:9px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.nav{display:flex;gap:28px;margin-left:auto}
+.nav a{position:relative;padding:6px 0;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);transition:color .2s var(--ease)}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+.nav a:hover{color:var(--ink)}
+.nav a:hover::after{transform:scaleX(1)}
+.header-actions{display:flex;align-items:center;gap:22px}
+.header-phone{font-size:12px;font-weight:500;letter-spacing:.03em;white-space:nowrap;transition:color .2s var(--ease)}
+.header-phone:hover{color:var(--lime)}
+.menu-toggle{display:none;position:relative;width:44px;height:44px;border:1px solid var(--line-strong);background:transparent;cursor:pointer}
+.menu-toggle span{position:absolute;left:12px;right:12px;height:1px;background:var(--ink);transition:transform .25s var(--ease),top .25s var(--ease)}
+.menu-toggle span:first-child{top:18px}
+.menu-toggle span:last-child{top:26px}
+.menu-toggle[aria-expanded="true"] span:first-child{top:22px;transform:rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:last-child{top:22px;transform:rotate(-45deg)}
+.mobile-menu{position:absolute;top:100%;left:0;right:0;z-index:90;background:var(--bg);border-bottom:1px solid var(--line);padding:8px var(--pad) 32px}
+.mobile-menu nav{display:flex;flex-direction:column;margin-bottom:24px}
+.mobile-menu nav a{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-top:1px solid var(--line);font-family:var(--font-display);font-size:20px;font-weight:700;letter-spacing:-.02em}
+.mobile-menu nav a:last-child{border-bottom:1px solid var(--line)}
+.mobile-menu nav a span{color:var(--lime);font-family:var(--font-body);font-size:16px}
+.mobile-menu__phone{display:block;font-family:var(--font-display);font-size:20px;font-weight:700;margin-bottom:18px}
+.mobile-menu__cta{width:100%}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:clip}
+.hero .container{padding-top:clamp(28px,4vw,52px)}
+.hero-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:20px;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.hero-eyebrow .dot{width:7px;height:7px;background:var(--lime);flex:none}
+.hero-eyebrow .sep{color:var(--line-strong)}
+.hero-title{
+  margin:0 0 clamp(28px,4vw,48px);
+  font-family:var(--font-display);font-weight:800;
+  font-size:clamp(46px,11.6vw,128px);line-height:.86;letter-spacing:-.055em;
+}
+.hero-title span{display:block;white-space:nowrap}
+.hero-title span:last-child{padding-left:clamp(0px,7vw,110px);color:var(--lime)}
+.hero-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:start}
+.hero-copy{display:flex;flex-direction:column;gap:26px;max-width:470px;padding-top:8px}
+.hero-lead{font-size:clamp(17px,1.4vw,20px);line-height:1.5;color:var(--ink)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-note{display:flex;gap:14px;max-width:420px;color:var(--muted);font-size:14px;line-height:1.55}
+.hero-note::before{content:"";width:1px;min-height:38px;background:var(--lime);flex:none}
+.hero-media{position:relative;min-width:0}
+.hero-media img{
+  width:100%;height:clamp(320px,38vw,500px);object-fit:cover;object-position:center;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 56px),calc(100% - 56px) 100%,0 100%);
+}
+.hero-media::after{content:"";position:absolute;top:14px;right:14px;width:52px;height:52px;border-top:2px solid var(--lime);border-right:2px solid var(--lime);pointer-events:none}
+.hero-stats{
+  position:absolute;left:18px;bottom:18px;width:min(300px,calc(100% - 36px));
+  background:var(--lime);color:#0A0A0A;padding:18px 20px;
+  clip-path:polygon(0 0,100% 0,100% 100%,18px 100%,0 calc(100% - 18px));
+}
+.hero-stats__big{display:flex;align-items:baseline;gap:12px}
+.hero-stats__big strong{font-family:var(--font-display);font-weight:800;font-size:clamp(48px,5vw,72px);line-height:.88;letter-spacing:-.06em}
+.hero-stats__big span{font-size:11px;font-weight:600;line-height:1.3;letter-spacing:.08em;text-transform:uppercase}
+.hero-stats__row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(10,10,10,.35)}
+.hero-stats__row strong{display:block;font-family:var(--font-display);font-size:16px;font-weight:700;line-height:1.1;letter-spacing:-.02em}
+.hero-stats__row span{display:block;margin-top:4px;font-size:10px;line-height:1.3;letter-spacing:.06em;text-transform:uppercase;opacity:.72}
+.hero-caption{display:flex;justify-content:space-between;gap:16px;margin-top:10px;font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.hero-caption span:last-child{color:var(--lime)}
+
+/* ---------- marquee ---------- */
+.marquee{margin-top:clamp(36px,5vw,64px);background:var(--lime);color:#0A0A0A;overflow:hidden;border-block:1px solid #0A0A0A}
+.marquee__track{display:flex;width:max-content;animation:marquee 38s linear infinite}
+.marquee:hover .marquee__track{animation-play-state:paused}
+.marquee__group{display:flex;align-items:center;gap:22px;padding:15px 22px;white-space:nowrap;font-family:var(--font-display);font-weight:700;font-size:clamp(20px,2.4vw,30px);line-height:1;letter-spacing:-.02em;text-transform:uppercase}
+.marquee__group span{opacity:.45}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ---------- section base ---------- */
+.section{padding-block:clamp(72px,9vw,132px);scroll-margin-top:90px}
+.section-head{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(240px,340px);gap:24px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.section-head__index{padding-bottom:10px;font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--lime)}
+.section-title{font-family:var(--font-display);font-weight:800;font-size:clamp(40px,6vw,86px);line-height:.92;letter-spacing:-.045em;text-transform:uppercase}
+.section-note{justify-self:end;max-width:340px;margin-bottom:8px;color:var(--muted);font-size:16px;line-height:1.5}
+
+/* ---------- directions ---------- */
+.directions{padding-bottom:clamp(56px,7vw,96px)}
+.directions-list{border-bottom:1px solid var(--line)}
+.dir{
+  position:relative;isolation:isolate;
+  display:grid;grid-template-columns:44px minmax(0,1.05fr) minmax(0,.95fr) 170px 60px 44px;
+  gap:clamp(14px,2vw,28px);align-items:center;
+  padding:clamp(22px,2.6vw,32px) 0;border-top:1px solid var(--line);
+}
+.dir::before{
+  content:"";position:absolute;inset:0 -18px;z-index:-1;background:var(--lime);
+  opacity:0;transform:scaleX(.97);transform-origin:left;
+  transition:opacity .22s var(--ease),transform .22s var(--ease);
+}
+.dir__num{font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--lime);align-self:start;padding-top:8px}
+.dir__name{font-family:var(--font-display);font-size:clamp(28px,3vw,46px);font-weight:700;line-height:.95;letter-spacing:-.04em;text-transform:uppercase;transition:color .2s var(--ease)}
+.dir__desc{max-width:390px;color:var(--muted);font-size:15px;line-height:1.55;transition:color .2s var(--ease)}
+.dir__for{font-size:13px;line-height:1.45;transition:color .2s var(--ease)}
+.dir__for b{display:block;margin-bottom:3px;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+.dir__meta{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:right;transition:color .2s var(--ease)}
+.dir__arrow{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line-strong);transition:border-color .2s var(--ease),transform .2s var(--ease)}
+.dir__arrow svg{width:16px;height:16px;stroke:currentColor}
+.dir--accent::before{opacity:1;transform:scaleX(1)}
+.dir--accent .dir__name,.dir--accent .dir__desc,.dir--accent .dir__for,.dir--accent .dir__meta,.dir--accent .dir__num{color:#0A0A0A}
+.dir--accent .dir__for b{color:#0A0A0A;opacity:.6}
+.dir--accent .dir__arrow{border-color:rgba(10,10,10,.45)}
+.dir--accent .dir__arrow svg{stroke:#0A0A0A}
+@media (hover:hover){
+  .dir:not(.dir--accent):hover::before{opacity:1;transform:scaleX(1)}
+  .dir:not(.dir--accent):hover .dir__name,
+  .dir:not(.dir--accent):hover .dir__desc,
+  .dir:not(.dir--accent):hover .dir__for,
+  .dir:not(.dir--accent):hover .dir__meta,
+  .dir:not(.dir--accent):hover .dir__num{color:#0A0A0A}
+  .dir:not(.dir--accent):hover .dir__for b{color:#0A0A0A;opacity:.6}
+  .dir:not(.dir--accent):hover .dir__arrow{border-color:rgba(10,10,10,.45);transform:translate(3px,-3px)}
+  .dir:not(.dir--accent):hover .dir__arrow svg{stroke:#0A0A0A}
+}
+/* ---------- schedule ---------- */
+.schedule{
+  background:var(--surface);
+  clip-path:polygon(0 3.4vw,100% 0,100% 100%,0 100%);
+  padding-top:calc(3.4vw + clamp(72px,9vw,132px));
+  padding-bottom:clamp(80px,9vw,132px);
+}
+.schedule .section-note{color:#BDBDB5}
+.schedule-shell{border:1px solid var(--line-strong);background:var(--bg)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--line-strong)}
+.day{
+  display:flex;align-items:center;justify-content:center;
+  min-height:66px;padding:12px 4px;border:0;background:var(--bg);
+  font-family:var(--font-display);font-size:14px;font-weight:700;letter-spacing:.02em;
+  color:var(--muted);cursor:pointer;transition:background-color .2s var(--ease),color .2s var(--ease);
+}
+.day:hover{background:var(--surface);color:var(--ink)}
+.day[aria-selected="true"]{background:var(--lime);color:#0A0A0A}
+.day:focus-visible{outline-offset:-3px;outline-color:var(--lime)}
+.day[aria-selected="true"]:focus-visible{outline-color:#0A0A0A}
+.filters-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:16px 20px;border-top:1px solid var(--line)}
+.filters-label{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filter{
+  min-height:36px;padding:7px 13px;border:1px solid var(--line-strong);background:transparent;
+  font-size:11px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);
+  cursor:pointer;transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease);
+}
+.filter:hover{border-color:var(--lime);color:var(--ink)}
+.filter[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#0A0A0A}
+.schedule-summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px 0;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.schedule-summary strong{color:var(--lime);font-weight:600}
+.slots{padding:0 20px 4px}
+.slot{
+  display:grid;
+  grid-template-columns:86px minmax(0,1.45fr) minmax(0,.85fr) minmax(0,.75fr) auto;
+  grid-template-areas:"time main trainer info action";
+  gap:20px;align-items:center;padding:22px 0;border-top:1px solid var(--line);
+  animation:slot-in .32s var(--ease) both;
+}
+.slot:first-child{border-top:0;margin-top:10px}
+.slot:nth-child(2){animation-delay:.04s}
+.slot:nth-child(3){animation-delay:.08s}
+.slot:nth-child(4){animation-delay:.12s}
+.slot:nth-child(5){animation-delay:.16s}
+@keyframes slot-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.slot__time{grid-area:time;font-family:var(--font-display);font-size:24px;font-weight:700;line-height:1;letter-spacing:-.03em;color:var(--lime);font-variant-numeric:tabular-nums}
+.slot__main{grid-area:main;min-width:0}
+.slot__title{font-family:var(--font-display);font-size:17px;font-weight:700;line-height:1.25;letter-spacing:-.02em}
+.slot__cat{display:inline-block;margin-top:6px;font-size:9px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line-strong);padding:3px 7px}
+.slot__trainer{grid-area:trainer;font-size:13px;line-height:1.4;color:var(--ink)}
+.slot__trainer span{display:block;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.slot__info{grid-area:info;font-size:12px;line-height:1.5;color:var(--muted)}
+.slot__action{grid-area:action;justify-self:end}
+.slot__action .btn{min-height:40px;padding:9px 14px;font-size:10px}
+.empty{padding:56px 20px 60px;border-top:1px solid var(--line)}
+.empty__title{font-family:var(--font-display);font-size:clamp(22px,2.6vw,32px);font-weight:700;line-height:1.15;letter-spacing:-.03em;max-width:560px}
+.empty__text{margin:12px 0 24px;color:var(--muted);font-size:15px;max-width:460px}
+
+/* ---------- trainers ---------- */
+.trainers-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2vw,28px);align-items:start}
+.trainer{min-width:0}
+.trainer:nth-child(1){grid-column:1/5}
+.trainer:nth-child(2){grid-column:5/9;margin-top:clamp(32px,6vw,96px)}
+.trainer:nth-child(3){grid-column:9/13;margin-top:clamp(64px,12vw,192px)}
+.trainer__photo{position:relative;overflow:hidden}
+.trainer__photo img{
+  width:100%;aspect-ratio:4/5;object-fit:cover;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 34px),calc(100% - 34px) 100%,0 100%);
+  transition:transform .5s var(--ease);
+}
+.trainer:hover .trainer__photo img{transform:scale(1.025)}
+.trainer__num{position:absolute;top:12px;left:12px;z-index:1;display:grid;place-items:center;min-width:38px;height:30px;padding:0 8px;background:var(--lime);color:#0A0A0A;font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:.06em}
+.trainer__body{padding-top:18px}
+.trainer__name{font-family:var(--font-display);font-size:clamp(22px,2.2vw,30px);font-weight:700;line-height:1.1;letter-spacing:-.035em}
+.trainer__role{margin-top:7px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--lime)}
+.trainer__exp{margin-top:3px;font-size:12px;color:var(--muted)}
+.trainer__line{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--muted);max-width:320px}
+.trainer:nth-child(2) .trainer__photo img{aspect-ratio:3/4}
+.trainer:nth-child(3) .trainer__photo img{aspect-ratio:1/1}
+
+/* ---------- plans ---------- */
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.plan{
+  display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line-strong);
+  padding:clamp(22px,2.4vw,32px);
+}
+.plan--featured{background:var(--lime);border-color:var(--lime);color:#0A0A0A;margin-top:-24px;margin-bottom:24px}
+.plan__top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}
+.plan__num{font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--lime)}
+.plan--featured .plan__num{color:#0A0A0A}
+.plan__tag{font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line-strong);padding:4px 8px;color:var(--muted)}
+.plan--featured .plan__tag{border-color:rgba(10,10,10,.4);color:#0A0A0A}
+.plan__name{font-family:var(--font-display);font-size:clamp(22px,2vw,28px);font-weight:700;line-height:1.1;letter-spacing:-.03em;text-transform:uppercase}
+.plan__price{margin-top:14px;font-family:var(--font-display);font-size:clamp(38px,4.2vw,54px);font-weight:800;line-height:.95;letter-spacing:-.055em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.plan__price small{font-size:.5em;font-weight:700;letter-spacing:0}
+.plan__usd{margin-top:8px;font-size:12px;color:var(--muted)}
+.plan--featured .plan__usd{color:rgba(10,10,10,.65)}
+.plan__list{margin:26px 0 30px;border-top:1px solid var(--line)}
+.plan--featured .plan__list{border-color:rgba(10,10,10,.25)}
+.plan__list li{position:relative;padding:11px 0 11px 22px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.45}
+.plan--featured .plan__list li{border-color:rgba(10,10,10,.25)}
+.plan__list li::before{content:"+";position:absolute;left:0;top:10px;color:var(--lime);font-weight:600}
+.plan--featured .plan__list li::before{color:#0A0A0A}
+.plan__btn{margin-top:auto}
+.plan--featured .plan__btn:focus-visible{outline-color:#0A0A0A}
+.plans-fine{margin-top:24px;max-width:760px;font-size:12px;line-height:1.6;color:var(--muted)}
+/* ---------- contacts ---------- */
+.contacts{padding-top:clamp(72px,8vw,120px)}
+.contacts-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr);gap:clamp(32px,5vw,72px);align-items:start}
+.contacts-kicker{display:flex;align-items:center;gap:10px;margin-bottom:18px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.contacts-kicker::before{content:"";width:7px;height:7px;background:var(--lime);flex:none}
+.contacts-address{font-family:var(--font-display);font-size:clamp(34px,4.6vw,64px);font-weight:700;line-height:.98;letter-spacing:-.045em;max-width:760px;text-transform:uppercase}
+.contacts-address span{color:var(--lime)}
+.contacts-sub{max-width:420px;margin-top:18px;font-size:15px;line-height:1.6;color:var(--muted)}
+.contacts-links{margin-top:36px;border-top:1px solid var(--line);max-width:620px}
+.contact-link{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);transition:color .2s var(--ease)}
+.contact-link:hover{color:var(--lime)}
+.contact-link__label{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.contact-link__value{font-family:var(--font-display);font-size:clamp(16px,1.8vw,22px);font-weight:700;letter-spacing:-.02em;text-align:right}
+.contact-link svg{width:16px;height:16px;flex:none;color:var(--lime)}
+.visit-card{
+  position:relative;background:var(--lime);color:#0A0A0A;padding:clamp(24px,3vw,34px);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 30px),calc(100% - 30px) 100%,0 100%);
+}
+.visit-card__label{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+.visit-card__hours{margin-top:12px;font-family:var(--font-display);font-size:clamp(30px,2.9vw,42px);font-weight:800;line-height:.95;letter-spacing:-.055em;white-space:nowrap}
+.visit-card__days{margin-top:6px;font-size:13px;font-weight:500;opacity:.72}
+.visit-card__line{height:1px;background:rgba(10,10,10,.28);margin:24px 0}
+.visit-card__offer{font-family:var(--font-display);font-size:clamp(17px,1.8vw,22px);font-weight:700;line-height:1.25;letter-spacing:-.025em}
+.visit-card__note{margin-top:8px;font-size:12px;line-height:1.5;opacity:.7}
+.visit-card .btn{margin-top:22px;width:100%}
+.visit-card :focus-visible{outline-color:#0A0A0A}
+
+/* ---------- footer ---------- */
+.site-footer{border-top:1px solid var(--line);padding-top:clamp(32px,4vw,48px);overflow:clip}
+.footer-top{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-bottom:32px;border-bottom:1px solid var(--line)}
+.footer-nav{display:flex;gap:clamp(16px,2.4vw,32px);flex-wrap:wrap}
+.footer-nav a{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);transition:color .2s var(--ease)}
+.footer-nav a:hover{color:var(--lime)}
+.back-link{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--lime)}
+.back-link:hover{color:var(--ink)}
+.footer-word{
+  margin:clamp(20px,3vw,36px) 0 0;white-space:nowrap;
+  font-family:var(--font-display);font-size:clamp(64px,20vw,290px);font-weight:800;
+  line-height:.72;letter-spacing:-.075em;color:var(--ink);
+}
+.footer-word .dot{color:var(--lime)}
+.footer-bottom{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:clamp(24px,3vw,36px);padding:26px 0 38px;border-top:1px solid var(--line)}
+.footer-bottom p{max-width:760px;font-size:12px;line-height:1.65;color:var(--muted)}
+.footer-bottom .footer-meta{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8A8A82;white-space:nowrap}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px;background:rgba(10,10,10,.86);overflow-y:auto}
+.modal[hidden]{display:none}
+.modal__backdrop{position:absolute;inset:0}
+.modal__panel{
+  position:relative;z-index:1;width:min(560px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;
+  background:var(--surface);border:1px solid var(--line-strong);padding:clamp(22px,3.2vw,36px);
+  animation:modal-in .24s var(--ease) both;
+}
+.modal__panel::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--lime)}
+.modal__panel:focus{outline:none}
+@keyframes modal-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.modal__close{
+  position:absolute;top:14px;right:14px;width:42px;height:42px;display:grid;place-items:center;
+  border:1px solid var(--line-strong);background:transparent;color:var(--ink);cursor:pointer;
+  transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease);
+}
+.modal__close:hover{background:var(--lime);border-color:var(--lime);color:#0A0A0A}
+.modal__close svg{width:16px;height:16px}
+.modal__eyebrow{margin-bottom:10px;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--lime)}
+.modal__title{max-width:calc(100% - 44px);font-family:var(--font-display);font-size:clamp(25px,3.4vw,36px);font-weight:800;line-height:1.05;letter-spacing:-.045em;text-transform:uppercase}
+.modal__desc{max-width:440px;margin-top:12px;font-size:14px;line-height:1.55;color:var(--muted)}
+.modal__context{display:flex;flex-direction:column;gap:4px;margin:22px 0 4px;padding:12px 16px;border-left:3px solid var(--lime);background:#141414}
+.modal__context span{font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.modal__context strong{font-size:15px;font-weight:500;line-height:1.4}
+.field{margin-top:18px}
+.field label{display:block;margin-bottom:7px;font-size:10px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.field input{
+  width:100%;min-height:52px;padding:14px 15px;border:1px solid var(--line-strong);border-radius:0;
+  background:#0A0A0A;color:var(--ink);font-size:16px;
+  transition:border-color .2s var(--ease),outline-color .2s var(--ease);
+}
+.field input::placeholder{color:#6E6E67}
+.field input:focus{outline:2px solid var(--lime);outline-offset:1px;border-color:var(--lime)}
+.field input[aria-invalid="true"]{border-color:var(--lime);border-width:2px}
+.field__error{margin-top:6px;font-size:12px;line-height:1.4;font-weight:500;color:var(--lime)}
+.checkbox-field{display:flex;align-items:flex-start;gap:11px;margin-top:20px}
+.checkbox-field input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--lime);cursor:pointer}
+.checkbox-field label{font-size:12.5px;line-height:1.5;color:var(--muted);cursor:pointer}
+.checkbox-field input[aria-invalid="true"]{outline:2px solid var(--lime);outline-offset:2px}
+.modal__submit{width:100%;margin-top:24px}
+.modal__fineprint{margin-top:12px;font-size:11px;line-height:1.5;color:#77776F;text-align:center}
+.modal__success{padding:8px 0 0}
+.modal__success:focus{outline:none}
+.modal__success-mark{display:grid;place-items:center;width:54px;height:54px;margin-bottom:20px;background:var(--lime);color:#0A0A0A}
+.modal__success-mark svg{width:24px;height:24px}
+.modal__success h3{font-family:var(--font-display);font-size:clamp(24px,3vw,32px);font-weight:800;line-height:1.08;letter-spacing:-.04em}
+.modal__success > p{margin-top:10px;font-size:14px;line-height:1.55;color:var(--muted)}
+.success-details{display:grid;grid-template-columns:100px minmax(0,1fr);gap:11px 16px;margin:22px 0;padding-top:18px;border-top:1px solid var(--line)}
+.success-details dt{font-size:9px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.success-details dd{margin:0;font-size:14px;line-height:1.4}
+.modal__success .btn{width:100%;margin-top:4px}
+
+/* ---------- reveal ---------- */
+.js [data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js [data-reveal].is-in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1239px){
+  .header-phone{display:none}
+}
+@media (max-width:1079px){
+  .nav{display:none}
+  .menu-toggle{display:block}
+}
+@media (max-width:1420px){
+  .section-head{grid-template-columns:48px minmax(0,1fr)}
+  .section-note{grid-column:2;justify-self:start;max-width:520px;margin-top:10px}
+}
+@media (max-width:1180px){
+  .dir{grid-template-columns:40px minmax(0,1fr) 170px 44px;grid-template-areas:"num name meta arrow" "num desc for arrow";gap:12px 24px;padding:26px 0}
+  .dir__num{grid-area:num;padding-top:6px}
+  .dir__name{grid-area:name;font-size:clamp(30px,4.4vw,44px)}
+  .dir__desc{grid-area:desc;max-width:none}
+  .dir__for{grid-area:for}
+  .dir__meta{grid-area:meta;display:block;text-align:right;align-self:start;padding-top:8px}
+  .dir__arrow{grid-area:arrow;align-self:center}
+}
+@media (max-width:1080px){
+  .slot{grid-template-columns:78px minmax(0,1.5fr) minmax(0,1fr) auto;grid-template-areas:"time main trainer action" "time main info action";gap:14px 18px}
+}
+@media (max-width:980px){
+  .hero-body{grid-template-columns:1fr;gap:36px}
+  .hero-copy{max-width:600px}
+  .hero-media{max-width:100%}
+  .contacts-grid{grid-template-columns:1fr}
+  .visit-card{max-width:540px}
+}
+@media (max-width:900px){
+  .trainers-grid{grid-template-columns:repeat(3,1fr);gap:16px}
+  .trainer:nth-child(1),.trainer:nth-child(2),.trainer:nth-child(3){grid-column:auto;margin-top:0}
+  .trainer:nth-child(2){margin-top:32px}
+  .trainer:nth-child(3){margin-top:64px}
+  .trainer__line{font-size:13px}
+}
+@media (max-width:860px){
+  .plans-grid{grid-template-columns:1fr}
+  .plan--featured{margin-top:0;margin-bottom:0}
+}
+@media (max-width:760px){
+  .section-head{grid-template-columns:1fr;gap:8px}
+  .section-head__index{padding-bottom:0;font-size:11px}
+  .section-note{grid-column:1;margin-top:6px;font-size:15px}
+  .section-title{font-size:clamp(31px,8.7vw,46px)}
+  .dir{grid-template-columns:32px minmax(0,1fr);grid-template-areas:"num name" "num desc" "num for";gap:10px 16px;padding:22px 0}
+  .dir__num{grid-area:num;padding-top:4px}
+  .dir__name{grid-area:name;font-size:clamp(28px,8.4vw,38px)}
+  .dir__desc{grid-area:desc;font-size:14px;max-width:none}
+  .dir__for{grid-area:for;font-size:12px}
+  .dir__meta{display:none}
+  .dir__arrow{display:none}
+  .dir::before{inset:0 -12px}
+  .slot{grid-template-columns:1fr auto;grid-template-areas:"time action" "main main" "trainer info";gap:10px 16px;padding:20px 0}
+  .slot__time{font-size:26px}
+  .slot__main{margin-top:2px}
+  .slot__trainer span{display:inline;margin-right:4px}
+  .slot__info{text-align:right;align-self:end}
+  .slot__action{align-self:start}
+  .slots{padding:0 16px 4px}
+  .filters-row{padding:14px 16px;gap:12px}
+  .schedule-summary{padding:16px 16px 0}
+  .empty{padding:44px 16px 48px}
+  .days .day{min-height:58px;font-size:13px}
+  .footer-word{font-size:clamp(64px,20vw,180px)}
+}
+@media (max-width:680px){
+  .trainers-grid{grid-template-columns:1fr;gap:40px}
+  .trainer:nth-child(2),.trainer:nth-child(3){margin-top:0}
+  .trainer__photo img,.trainer:nth-child(2) .trainer__photo img,.trainer:nth-child(3) .trainer__photo img{aspect-ratio:4/3}
+  .trainer__line{max-width:none}
+}
+@media (max-width:640px){
+  .hero-title{font-size:clamp(46px,11.6vw,74px)}
+  .hero-media img{height:300px}
+  .hero-stats{position:relative;left:auto;bottom:auto;width:calc(100% - 32px);margin:-30px 0 0 16px;padding:16px}
+  .hero-stats__big strong{font-size:52px}
+  .hero-caption{margin-top:12px}
+  .hero-media::after{width:40px;height:40px;top:10px;right:10px}
+}
+@media (max-width:520px){
+  .header-inner{min-height:66px;gap:12px}
+  .brand__name{font-size:21px}
+  .brand__sub{font-size:8px}
+  .header-actions{gap:10px}
+  .header-cta{min-height:40px;padding:9px 11px;font-size:9px;letter-spacing:.04em}
+  .menu-toggle{width:40px;height:40px}
+  .hero-eyebrow{font-size:10px;letter-spacing:.12em;margin-bottom:16px}
+  .hero-actions .btn{width:100%}
+  .hero-note{font-size:13px}
+  .hero-stats__row{gap:10px}
+  .hero-stats__row strong{font-size:14px}
+  .filters-label{width:100%}
+  .slot__title{font-size:15px}
+  .slot__action .btn{padding:8px 10px;font-size:9px}
+  .modal{padding:8px}
+  .modal__panel{max-height:calc(100dvh - 16px);padding:20px}
+  .modal__close{top:10px;right:10px;width:38px;height:38px}
+  .success-details{grid-template-columns:1fr;gap:4px}
+  .success-details dd{margin-bottom:8px}
+  .footer-bottom{flex-direction:column}
+  .footer-bottom .footer-meta{white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .marquee__track{animation:none}
+  .marquee__group:nth-child(2){display:none}
+  .marquee__group{white-space:normal;flex-wrap:wrap;justify-content:center;row-gap:6px;padding-inline:var(--pad)}
+  .js [data-reveal]{opacity:1!important;transform:none!important}
+  .slot{animation:none}
+  .modal__panel{animation:none}
+}
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержанию</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="ПУЛЬС — в начало страницы">
+      <span class="brand__name">ПУЛЬС<span class="dot">.</span></span>
+      <span class="brand__sub">фитнес-студия</span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#directions">Направления</a>
+      <a href="#schedule">Расписание</a>
+      <a href="#trainers">Тренеры</a>
+      <a href="#plans">Абонементы</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-phone" href="tel:+77000000000">+7 700 000 00 00</a>
+      <button class="btn btn--lime btn--sm header-cta" type="button" data-booking data-booking-title="Пробное занятие" data-booking-meta="3 500 ₸ · без абонемента">Пробное занятие</button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="Мобильная навигация">
+      <a href="#directions">Направления <span>01</span></a>
+      <a href="#schedule">Расписание <span>02</span></a>
+      <a href="#trainers">Тренеры <span>03</span></a>
+      <a href="#plans">Абонементы <span>04</span></a>
+      <a href="#contacts">Контакты <span>05</span></a>
+    </nav>
+    <a class="mobile-menu__phone" href="tel:+77000000000">+7 700 000 00 00</a>
+    <button class="btn btn--lime mobile-menu__cta" type="button" data-booking data-booking-title="Пробное занятие" data-booking-meta="3 500 ₸ · без абонемента">Записаться на пробное</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="container">
+      <p class="hero-eyebrow"><span class="dot" aria-hidden="true"></span> Алматы <span class="sep" aria-hidden="true">/</span> Кабанбай батыра, 42</p>
+      <h1 class="hero-title" id="hero-title"><span>Твой ритм.</span><span>Твоя сила.</span></h1>
+      <div class="hero-body">
+        <div class="hero-copy">
+          <p class="hero-lead">Групповые тренировки и функционал в Алматы. Первое занятие — 3 500 ₸, без абонемента.</p>
+          <div class="hero-actions">
+            <button class="btn btn--lime" type="button" data-booking data-booking-title="Пробное занятие" data-booking-meta="3 500 ₸ · без абонемента">Записаться на пробное</button>
+            <a class="btn btn--ghost" href="#schedule">Смотреть расписание</a>
+          </div>
+          <p class="hero-note">Форма — любая, обувь — с собой. Душ, шкафчики и полотенце уже в студии.</p>
+        </div>
+        <div class="hero-media">
+          <img src="assets/img/gym.jpg" alt="Гантельный ряд в зале фитнес-студии ПУЛЬС" width="1200" height="800" fetchpriority="high" decoding="async">
+          <div class="hero-stats" role="group" aria-label="Студия в цифрах">
+            <div class="hero-stats__big">
+              <strong>12</strong>
+              <span>направлений<br>в расписании</span>
+            </div>
+            <div class="hero-stats__row">
+              <div><strong>7:00–23:00</strong><span>пн–вс</span></div>
+              <div><strong>до 12</strong><span>человек в группе</span></div>
+            </div>
+          </div>
+          <p class="hero-caption"><span>Зал · Кабанбай батыра, 42</span><span>демо-фото</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span>СИЛА</span><span>·</span><span>ФУНКЦИОНАЛ</span><span>·</span><span>HIIT</span><span>·</span><span>РАСТЯЖКА</span><span>·</span><span>БОКС</span><span>·</span><span>ВЕЛО</span><span>·</span>
+          <span>СИЛА</span><span>·</span><span>ФУНКЦИОНАЛ</span><span>·</span><span>HIIT</span><span>·</span><span>РАСТЯЖКА</span><span>·</span><span>БОКС</span><span>·</span><span>ВЕЛО</span><span>·</span>
+        </div>
+        <div class="marquee__group">
+          <span>СИЛА</span><span>·</span><span>ФУНКЦИОНАЛ</span><span>·</span><span>HIIT</span><span>·</span><span>РАСТЯЖКА</span><span>·</span><span>БОКС</span><span>·</span><span>ВЕЛО</span><span>·</span>
+          <span>СИЛА</span><span>·</span><span>ФУНКЦИОНАЛ</span><span>·</span><span>HIIT</span><span>·</span><span>РАСТЯЖКА</span><span>·</span><span>БОКС</span><span>·</span><span>ВЕЛО</span><span>·</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section directions" id="directions" aria-labelledby="directions-title">
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <span class="section-head__index">(01)</span>
+        <h2 class="section-title" id="directions-title">Направления</h2>
+        <p class="section-note">Шесть форматов и 12 занятий в расписании. Выбирай по состоянию, а не по трендам.</p>
+      </header>
+      <div class="directions-list">
+        <article class="dir" data-reveal>
+          <span class="dir__num">01</span>
+          <h3 class="dir__name">Сила</h3>
+          <p class="dir__desc">База: присед, тяга, жим. Учимся двигаться тяжело и безопасно.</p>
+          <p class="dir__for"><b>Кому</b>Новичкам и тем, кто вернулся после паузы</p>
+          <span class="dir__meta">60 мин</span>
+          <span class="dir__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M5 19 19 5M9 5h10v10"/></svg></span>
+        </article>
+        <article class="dir" data-reveal>
+          <span class="dir__num">02</span>
+          <h3 class="dir__name">Функционал</h3>
+          <p class="dir__desc">Гири, петли, собственный вес. Тело, которое справляется с жизнью.</p>
+          <p class="dir__for"><b>Кому</b>Любому уровню подготовки</p>
+          <span class="dir__meta">50 мин</span>
+          <span class="dir__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M5 19 19 5M9 5h10v10"/></svg></span>
+        </article>
+        <article class="dir dir--accent" data-reveal>
+          <span class="dir__num">03</span>
+          <h3 class="dir__name">HIIT</h3>
+          <p class="dir__desc">Короткие интервалы на максимум: 40 секунд работы, 20 — отдыха.</p>
+          <p class="dir__for"><b>Кому</b>Тем, кто хочет быстро и без занудства</p>
+          <span class="dir__meta">40 мин</span>
+          <span class="dir__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M5 19 19 5M9 5h10v10"/></svg></span>
+        </article>
+        <article class="dir" data-reveal>
+          <span class="dir__num">04</span>
+          <h3 class="dir__name">Растяжка</h3>
+          <p class="dir__desc">Мягкая работа с подвижностью и дыханием. Замедляемся, чтобы двигаться лучше.</p>
+          <p class="dir__for"><b>Кому</b>После силовых и в дни отдыха</p>
+          <span class="dir__meta">45 мин</span>
+          <span class="dir__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M5 19 19 5M9 5h10v10"/></svg></span>
+        </article>
+        <article class="dir" data-reveal>
+          <span class="dir__num">05</span>
+          <h3 class="dir__name">Бокс</h3>
+          <p class="dir__desc">Стойка, удары, работа на лапах. Без спарринга, если не готов.</p>
+          <p class="dir__for"><b>Кому</b>Смелым новичкам и тем, кто соскучился</p>
+          <span class="dir__meta">60 мин</span>
+          <span class="dir__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M5 19 19 5M9 5h10v10"/></svg></span>
+        </article>
+        <article class="dir" data-reveal>
+          <span class="dir__num">06</span>
+          <h3 class="dir__name">Вело</h3>
+          <p class="dir__desc">Интервалы на велотренажёрах под громкую музыку. Кардио без ударной нагрузки.</p>
+          <p class="dir__for"><b>Кому</b>Тем, кто не любит бег</p>
+          <span class="dir__meta">45 мин</span>
+          <span class="dir__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M5 19 19 5M9 5h10v10"/></svg></span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section schedule" id="schedule" aria-labelledby="schedule-title">
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <span class="section-head__index">(02)</span>
+        <h2 class="section-title" id="schedule-title">Расписание</h2>
+        <p class="section-note">Пн–Вс, 07:00–23:00. Выбирай день и направление — запись в один клик.</p>
+      </header>
+
+      <div class="schedule-shell" data-reveal>
+        <div class="days" role="tablist" aria-label="День недели">
+          <button class="day" type="button" role="tab" id="day-tab-0" aria-controls="schedule-panel" aria-selected="true" tabindex="0" aria-label="Понедельник">Пн</button>
+          <button class="day" type="button" role="tab" id="day-tab-1" aria-controls="schedule-panel" aria-selected="false" tabindex="-1" aria-label="Вторник">Вт</button>
+          <button class="day" type="button" role="tab" id="day-tab-2" aria-controls="schedule-panel" aria-selected="false" tabindex="-1" aria-label="Среда">Ср</button>
+          <button class="day" type="button" role="tab" id="day-tab-3" aria-controls="schedule-panel" aria-selected="false" tabindex="-1" aria-label="Четверг">Чт</button>
+          <button class="day" type="button" role="tab" id="day-tab-4" aria-controls="schedule-panel" aria-selected="false" tabindex="-1" aria-label="Пятница">Пт</button>
+          <button class="day" type="button" role="tab" id="day-tab-5" aria-controls="schedule-panel" aria-selected="false" tabindex="-1" aria-label="Суббота">Сб</button>
+          <button class="day" type="button" role="tab" id="day-tab-6" aria-controls="schedule-panel" aria-selected="false" tabindex="-1" aria-label="Воскресенье">Вс</button>
+        </div>
+
+        <div class="filters-row">
+          <span class="filters-label" id="filter-label">Направление</span>
+          <div class="filters" role="group" aria-labelledby="filter-label">
+            <button class="filter" type="button" data-filter="all" aria-pressed="true">Все</button>
+            <button class="filter" type="button" data-filter="strength" aria-pressed="false">Сила</button>
+            <button class="filter" type="button" data-filter="cardio" aria-pressed="false">Кардио</button>
+            <button class="filter" type="button" data-filter="soft" aria-pressed="false">Мягкое</button>
+            <button class="filter" type="button" data-filter="box" aria-pressed="false">Бокс</button>
+          </div>
+        </div>
+
+        <div id="schedule-panel" role="tabpanel" aria-labelledby="day-tab-0">
+          <div class="schedule-summary">
+            <p><strong id="schedule-day">Понедельник</strong> <span aria-hidden="true">·</span> <span id="schedule-count">5 занятий</span></p>
+            <p>время · зал</p>
+          </div>
+          <ul class="slots" id="slots"></ul>
+          <noscript><p style="padding:24px 20px;color:#A3A39B">Для интерактивного расписания нужен JavaScript. Время занятий: 07:00–23:00.</p></noscript>
+          <div class="empty" id="schedule-empty" hidden>
+            <h3 class="empty__title">В этот день таких занятий нет</h3>
+            <p class="empty__text">Попробуй другой фильтр или выбери соседний день — в расписании есть сила, кардио, мягкое и бокс.</p>
+            <button class="btn btn--outline-lime" type="button" id="reset-filter">Сбросить фильтр</button>
+          </div>
+          <p class="sr-only" id="schedule-live" aria-live="polite"></p>
+        </div>
+      </div>
+      <p class="plans-fine">Все занятия и имена тренеров — демо-данные. Место в группе подтверждает администратор.</p>
+    </div>
+  </section>
+
+  <section class="section trainers" id="trainers" aria-labelledby="trainers-title">
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <span class="section-head__index">(03)</span>
+        <h2 class="section-title" id="trainers-title">Тренеры</h2>
+        <p class="section-note">Три человека, которые держат ритм студии. Следят за техникой, а не за секундомером.</p>
+      </header>
+
+      <div class="trainers-grid">
+        <article class="trainer" data-reveal>
+          <div class="trainer__photo">
+            <span class="trainer__num" aria-hidden="true">01</span>
+            <img src="assets/img/workout.jpg" alt="Айдана Серикова выполняет упражнение на пресс на мате" width="1200" height="800" loading="lazy" decoding="async">
+          </div>
+          <div class="trainer__body">
+            <h3 class="trainer__name">Айдана Серикова</h3>
+            <p class="trainer__role">Функционал · растяжка</p>
+            <p class="trainer__exp">6 лет практики</p>
+            <p class="trainer__line">Помогает поймать технику с нуля — без гонки за весом и лишнего пафоса.</p>
+          </div>
+        </article>
+
+        <article class="trainer" data-reveal>
+          <div class="trainer__photo">
+            <span class="trainer__num" aria-hidden="true">02</span>
+            <img src="assets/img/barbell.jpg" alt="Тимур Ахметов выполняет становую тягу со штангой" width="1200" height="800" loading="lazy" decoding="async">
+          </div>
+          <div class="trainer__body">
+            <h3 class="trainer__name">Тимур Ахметов</h3>
+            <p class="trainer__role">Сила · бокс</p>
+            <p class="trainer__exp">8 лет практики</p>
+            <p class="trainer__line">Ставит базу: присед, тяга, жим. Следит за каждым повтором и не даёт халтурить.</p>
+          </div>
+        </article>
+
+        <article class="trainer" data-reveal>
+          <div class="trainer__photo">
+            <span class="trainer__num" aria-hidden="true">03</span>
+            <img src="assets/img/training.jpg" alt="Зал с велотренажёрами, где Ольга Ким ведёт тренировки" width="1200" height="800" loading="lazy" decoding="async">
+          </div>
+          <div class="trainer__body">
+            <h3 class="trainer__name">Ольга Ким</h3>
+            <p class="trainer__role">Вело · HIIT</p>
+            <p class="trainer__exp">5 лет практики</p>
+            <p class="trainer__line">Собирает интервалы так, чтобы хватило сил на весь день, а не только на первый подход.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section plans" id="plans" aria-labelledby="plans-title">
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <span class="section-head__index">(04)</span>
+        <h2 class="section-title" id="plans-title">Абонементы</h2>
+        <p class="section-note">Без скрытых условий. Первый визит — 3 500 ₸, дальше выбираешь формат.</p>
+      </header>
+
+      <div class="plans-grid">
+        <article class="plan" data-reveal>
+          <div class="plan__top">
+            <span class="plan__num">01</span>
+            <span class="plan__tag">старт</span>
+          </div>
+          <h3 class="plan__name">Разовое</h3>
+          <p class="plan__price">3 500 <small>₸</small></p>
+          <p class="plan__usd">≈ $7</p>
+          <ul class="plan__list">
+            <li>Одно групповое занятие</li>
+            <li>Любое направление</li>
+            <li>Действует 7 дней</li>
+          </ul>
+          <button class="btn btn--outline-lime btn--wide plan__btn" type="button" data-booking data-booking-title="Тариф «Разовое»" data-booking-meta="3 500 ₸ · 1 занятие">Выбрать</button>
+        </article>
+
+        <article class="plan plan--featured" data-reveal>
+          <div class="plan__top">
+            <span class="plan__num">02</span>
+            <span class="plan__tag">оптимально</span>
+          </div>
+          <h3 class="plan__name">8 занятий</h3>
+          <p class="plan__price">24 900 <small>₸</small></p>
+          <p class="plan__usd">≈ $47</p>
+          <ul class="plan__list">
+            <li>8 групповых занятий</li>
+            <li>Любые направления</li>
+            <li>Действует 30 дней</li>
+            <li>Заморозка на 7 дней</li>
+          </ul>
+          <button class="btn btn--dark btn--wide plan__btn" type="button" data-booking data-booking-title="Тариф «8 занятий»" data-booking-meta="24 900 ₸ · 8 занятий · 30 дней">Выбрать</button>
+        </article>
+
+        <article class="plan" data-reveal>
+          <div class="plan__top">
+            <span class="plan__num">03</span>
+            <span class="plan__tag">максимум</span>
+          </div>
+          <h3 class="plan__name">Безлимит</h3>
+          <p class="plan__price">39 900 <small>₸</small></p>
+          <p class="plan__usd">≈ $75</p>
+          <ul class="plan__list">
+            <li>Неограниченные групповые</li>
+            <li>Любые направления</li>
+            <li>Действует 30 дней</li>
+            <li>Приоритетная запись</li>
+          </ul>
+          <button class="btn btn--outline-lime btn--wide plan__btn" type="button" data-booking data-booking-title="Тариф «Безлимит»" data-booking-meta="39 900 ₸ · 30 дней">Выбрать</button>
+        </article>
+      </div>
+      <p class="plans-fine">Цены — образец для демо. Оплата в студии. Абонемент начинается с первого визита, заморозка — по правилам студии.</p>
+    </div>
+  </section>
+
+  <section class="section contacts" id="contacts" aria-labelledby="contacts-title">
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <span class="section-head__index">(05)</span>
+        <h2 class="section-title" id="contacts-title">Контакты</h2>
+        <p class="section-note">Приходи знакомиться. Первое занятие — 3 500 ₸, без абонемента и обязательств.</p>
+      </header>
+
+      <div class="contacts-grid">
+        <div data-reveal>
+          <p class="contacts-kicker">Алматы · Алмалинский район</p>
+          <p class="contacts-address">Кабанбай батыра, <span>42</span></p>
+          <p class="contacts-sub">2 этаж, вход со двора. Адрес и контакты — демо: студии по этому адресу нет.</p>
+          <div class="contacts-links">
+            <a class="contact-link" href="tel:+77000000000">
+              <span class="contact-link__label">Телефон</span>
+              <span class="contact-link__value">+7 700 000 00 00</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19 19 5M9 5h10v10"/></svg>
+            </a>
+            <a class="contact-link" href="mailto:hello@puls-demo.kz">
+              <span class="contact-link__label">Почта</span>
+              <span class="contact-link__value">hello@puls-demo.kz</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19 19 5M9 5h10v10"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <aside class="visit-card" data-reveal aria-label="Режим работы и пробное занятие">
+          <p class="visit-card__label">Режим работы</p>
+          <p class="visit-card__hours">07:00–23:00</p>
+          <p class="visit-card__days">понедельник — воскресенье</p>
+          <div class="visit-card__line" aria-hidden="true"></div>
+          <p class="visit-card__offer">Первое занятие — 3&nbsp;500&nbsp;₸</p>
+          <p class="visit-card__note">Без абонемента. Форма — любая, обувь — с собой.</p>
+          <button class="btn btn--dark" type="button" data-booking data-booking-title="Пробное занятие" data-booking-meta="3 500 ₸ · без абонемента">Записаться на пробное</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="#directions">Направления</a>
+        <a href="#schedule">Расписание</a>
+        <a href="#trainers">Тренеры</a>
+        <a href="#plans">Абонементы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="back-link" href="../">← Все проекты</a>
+    </div>
+    <div class="footer-word" aria-hidden="true">ПУЛЬС<span class="dot">.</span></div>
+    <div class="footer-bottom">
+      <p>© 2026 ПУЛЬС — демо-проект портфолио. Цены и расписание — образец для показа дизайна. Демо-фото: Unsplash.</p>
+      <p class="footer-meta">Алматы · демо</p>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="booking-modal" hidden>
+  <div class="modal__backdrop" data-close-modal></div>
+  <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc" tabindex="-1">
+    <button class="modal__close" type="button" aria-label="Закрыть окно записи" data-close-modal>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+    <p class="modal__eyebrow">Запись в студию</p>
+    <h2 class="modal__title" id="modal-title">Оставь заявку</h2>
+    <p class="modal__desc" id="modal-desc">Администратор подтвердит место по телефону. Это демо: данные никуда не отправляются.</p>
+    <div class="modal__context">
+      <span>Вы выбрали</span>
+      <strong id="modal-context-title">Пробное занятие</strong>
+      <strong id="modal-context-meta" style="font-size:12px;color:#A3A39B;font-weight:400">3 500 ₸ · без абонемента</strong>
+    </div>
+
+    <form id="booking-form" novalidate>
+      <div class="field">
+        <label for="booking-name">Имя</label>
+        <input id="booking-name" name="name" type="text" autocomplete="name" minlength="2" placeholder="Как к тебе обращаться" aria-describedby="name-error" required>
+        <p class="field__error" id="name-error" hidden>Введите имя — хотя бы 2 буквы.</p>
+      </div>
+      <div class="field">
+        <label for="booking-phone">Телефон</label>
+        <input id="booking-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 700 000 00 00" aria-describedby="phone-error" required>
+        <p class="field__error" id="phone-error" hidden>Введите номер — минимум 10 цифр.</p>
+      </div>
+      <div class="checkbox-field">
+        <input id="booking-consent" name="consent" type="checkbox" aria-describedby="consent-error" required>
+        <label for="booking-consent">Соглашаюсь на обработку персональных данных. Это демо — данные не отправляются.</label>
+      </div>
+      <p class="field__error" id="consent-error" hidden>Без согласия мы не можем принять заявку.</p>
+      <button class="btn btn--lime modal__submit" type="submit">Отправить</button>
+      <p class="modal__fineprint">Демонстрационная форма. Никакие данные не покидают браузер.</p>
+    </form>
+
+    <div class="modal__success" id="modal-success" role="status" aria-live="polite" tabindex="-1" hidden>
+      <span class="modal__success-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 12 5 5L20 6"/></svg></span>
+      <h3>Заявка принята (демо)</h3>
+      <p>Это демонстрация: данные не отправлены и никуда не сохранены.</p>
+      <dl class="success-details">
+        <dt>Запрос</dt><dd id="success-booking">Пробное занятие · 3 500 ₸</dd>
+        <dt>Имя</dt><dd id="success-name">—</dd>
+        <dt>Телефон</dt><dd id="success-phone">—</dd>
+      </dl>
+      <button class="btn btn--lime" type="button" data-close-modal>Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- reveal on scroll ---------- */
+  var revealItems = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealItems.forEach(function (item) { revealObserver.observe(item); });
+  } else {
+    revealItems.forEach(function (item) { item.classList.add('is-in'); });
+  }
+
+  /* ---------- schedule data ---------- */
+  var catLabel = { strength: 'Сила', cardio: 'Кардио', soft: 'Мягкое', box: 'Бокс' };
+  var days = [
+    {
+      label: 'Понедельник',
+      items: [
+        { time: '07:30', title: 'Утренняя сила', cat: 'strength', trainer: 'Тимур Ахметов', duration: '55 мин', room: 'Зал 1' },
+        { time: '12:30', title: 'Функционал 360', cat: 'cardio', trainer: 'Айдана Серикова', duration: '50 мин', room: 'Зал 2' },
+        { time: '18:00', title: 'HIIT 40', cat: 'cardio', trainer: 'Ольга Ким', duration: '40 мин', room: 'Зал 2' },
+        { time: '19:30', title: 'Бокс: техника', cat: 'box', trainer: 'Тимур Ахметов', duration: '60 мин', room: 'Ринг' },
+        { time: '21:00', title: 'Растяжка', cat: 'soft', trainer: 'Айдана Серикова', duration: '45 мин', room: 'Зал 3' }
+      ]
+    },
+    {
+      label: 'Вторник',
+      items: [
+        { time: '08:00', title: 'Вело: интервалы', cat: 'cardio', trainer: 'Ольга Ким', duration: '45 мин', room: 'Велостудия' },
+        { time: '13:00', title: 'Сила: верх', cat: 'strength', trainer: 'Тимур Ахметов', duration: '55 мин', room: 'Зал 1' },
+        { time: '18:30', title: 'Функционал', cat: 'cardio', trainer: 'Айдана Серикова', duration: '50 мин', room: 'Зал 2' },
+        { time: '20:00', title: 'Мягкая сила', cat: 'soft', trainer: 'Айдана Серикова', duration: '45 мин', room: 'Зал 3' }
+      ]
+    },
+    {
+      label: 'Среда',
+      items: [
+        { time: '07:30', title: 'HIIT 30', cat: 'cardio', trainer: 'Ольга Ким', duration: '30 мин', room: 'Зал 2' },
+        { time: '12:00', title: 'Растяжка: спина', cat: 'soft', trainer: 'Айдана Серикова', duration: '45 мин', room: 'Зал 3' },
+        { time: '18:00', title: 'Сила: низ', cat: 'strength', trainer: 'Тимур Ахметов', duration: '60 мин', room: 'Зал 1' },
+        { time: '19:30', title: 'Бокс: спарринг', cat: 'box', trainer: 'Тимур Ахметов', duration: '60 мин', room: 'Ринг' },
+        { time: '21:00', title: 'Вело: вечер', cat: 'cardio', trainer: 'Ольга Ким', duration: '45 мин', room: 'Велостудия' }
+      ]
+    },
+    {
+      label: 'Четверг',
+      items: [
+        { time: '08:00', title: 'Функционал 360', cat: 'cardio', trainer: 'Айдана Серикова', duration: '50 мин', room: 'Зал 2' },
+        { time: '13:30', title: 'Сила: база', cat: 'strength', trainer: 'Тимур Ахметов', duration: '55 мин', room: 'Зал 1' },
+        { time: '18:30', title: 'Вело: ритм', cat: 'cardio', trainer: 'Ольга Ким', duration: '45 мин', room: 'Велостудия' },
+        { time: '20:00', title: 'Растяжка', cat: 'soft', trainer: 'Айдана Серикова', duration: '45 мин', room: 'Зал 3' }
+      ]
+    },
+    {
+      label: 'Пятница',
+      items: [
+        { time: '07:30', title: 'Сила: круг', cat: 'strength', trainer: 'Тимур Ахметов', duration: '50 мин', room: 'Зал 1' },
+        { time: '12:30', title: 'HIIT 40', cat: 'cardio', trainer: 'Ольга Ким', duration: '40 мин', room: 'Зал 2' },
+        { time: '18:00', title: 'Бокс: техника', cat: 'box', trainer: 'Тимур Ахметов', duration: '60 мин', room: 'Ринг' },
+        { time: '19:30', title: 'Мягкое восстановление', cat: 'soft', trainer: 'Айдана Серикова', duration: '45 мин', room: 'Зал 3' }
+      ]
+    },
+    {
+      label: 'Суббота',
+      items: [
+        { time: '10:00', title: 'Функционал: команда', cat: 'cardio', trainer: 'Айдана Серикова', duration: '60 мин', room: 'Зал 2' },
+        { time: '11:30', title: 'Вело: длинная', cat: 'cardio', trainer: 'Ольга Ким', duration: '55 мин', room: 'Велостудия' },
+        { time: '13:00', title: 'Сила: открытая', cat: 'strength', trainer: 'Тимур Ахметов', duration: '60 мин', room: 'Зал 1' },
+        { time: '14:30', title: 'Растяжка', cat: 'soft', trainer: 'Айдана Серикова', duration: '50 мин', room: 'Зал 3' }
+      ]
+    },
+    {
+      label: 'Воскресенье',
+      items: [
+        { time: '10:30', title: 'Йога-стретч', cat: 'soft', trainer: 'Айдана Серикова', duration: '60 мин', room: 'Зал 3' },
+        { time: '12:00', title: 'HIIT: воскресный', cat: 'cardio', trainer: 'Ольга Ким', duration: '45 мин', room: 'Зал 2' },
+        { time: '13:30', title: 'Бокс: перчатки', cat: 'box', trainer: 'Тимур Ахметов', duration: '60 мин', room: 'Ринг' }
+      ]
+    }
+  ];
+
+  var activeDay = 0;
+  var activeFilter = 'all';
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var filterButtons = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
+  var slots = document.getElementById('slots');
+  var scheduleDay = document.getElementById('schedule-day');
+  var scheduleCount = document.getElementById('schedule-count');
+  var schedulePanel = document.getElementById('schedule-panel');
+  var scheduleEmpty = document.getElementById('schedule-empty');
+  var scheduleLive = document.getElementById('schedule-live');
+  var resetFilter = document.getElementById('reset-filter');
+
+  function plural(n, one, few, many) {
+    var n10 = n % 10;
+    var n100 = n % 100;
+    if (n10 === 1 && n100 !== 11) return one;
+    if (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) return few;
+    return many;
+  }
+
+  function renderSchedule(announce) {
+    var day = days[activeDay];
+    var items = day.items.filter(function (item) {
+      return activeFilter === 'all' || item.cat === activeFilter;
+    });
+
+    scheduleDay.textContent = day.label;
+    scheduleCount.textContent = items.length + ' ' + plural(items.length, 'занятие', 'занятия', 'занятий');
+    schedulePanel.setAttribute('aria-labelledby', 'day-tab-' + activeDay);
+
+    slots.innerHTML = items.map(function (item) {
+      var meta = day.label + ' · ' + item.time + ' · ' + item.trainer + ' · ' + item.duration + ', ' + item.room;
+      return '<li class="slot">' +
+        '<span class="slot__time">' + item.time + '</span>' +
+        '<div class="slot__main">' +
+          '<h3 class="slot__title">' + item.title + '</h3>' +
+          '<span class="slot__cat">' + catLabel[item.cat] + '</span>' +
+        '</div>' +
+        '<p class="slot__trainer"><span>тренер</span>' + item.trainer + '</p>' +
+        '<p class="slot__info">' + item.duration + ' · ' + item.room + '</p>' +
+        '<div class="slot__action">' +
+          '<button class="btn btn--outline-lime" type="button" data-booking ' +
+            'data-booking-title="' + item.title + '" ' +
+            'data-booking-meta="' + meta + '" ' +
+            'aria-label="Записаться: ' + item.title + ', ' + day.label + ', ' + item.time + '">Записаться</button>' +
+        '</div>' +
+      '</li>';
+    }).join('');
+
+    scheduleEmpty.hidden = items.length !== 0;
+    slots.hidden = items.length === 0;
+
+    if (announce) {
+      scheduleLive.textContent = day.label + ': ' + (items.length ? items.length + ' ' + plural(items.length, 'занятие', 'занятия', 'занятий') : 'таких занятий нет');
+    }
+  }
+
+  function selectDay(index, moveFocus) {
+    activeDay = index;
+    tabs.forEach(function (tab, i) {
+      var selected = i === index;
+      tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+      tab.tabIndex = selected ? 0 : -1;
+    });
+    renderSchedule(true);
+    if (moveFocus) tabs[index].focus();
+  }
+
+  tabs.forEach(function (tab, index) {
+    tab.addEventListener('click', function () { selectDay(index, false); });
+    tab.addEventListener('keydown', function (event) {
+      var next = null;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % tabs.length;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index - 1 + tabs.length) % tabs.length;
+      if (event.key === 'Home') next = 0;
+      if (event.key === 'End') next = tabs.length - 1;
+      if (next !== null) {
+        event.preventDefault();
+        selectDay(next, true);
+      }
+    });
+  });
+
+  filterButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      activeFilter = button.getAttribute('data-filter');
+      filterButtons.forEach(function (item) {
+        item.setAttribute('aria-pressed', item === button ? 'true' : 'false');
+      });
+      renderSchedule(true);
+    });
+  });
+
+  resetFilter.addEventListener('click', function () {
+    activeFilter = 'all';
+    filterButtons.forEach(function (item) {
+      item.setAttribute('aria-pressed', item.getAttribute('data-filter') === 'all' ? 'true' : 'false');
+    });
+    renderSchedule(true);
+    var allButton = document.querySelector('[data-filter="all"]');
+    if (allButton) allButton.focus();
+  });
+
+  renderSchedule(false);
+
+  /* ---------- booking modal ---------- */
+  var modal = document.getElementById('booking-modal');
+  var panel = modal.querySelector('.modal__panel');
+  var form = document.getElementById('booking-form');
+  var success = document.getElementById('modal-success');
+  var contextTitle = document.getElementById('modal-context-title');
+  var contextMeta = document.getElementById('modal-context-meta');
+  var successBooking = document.getElementById('success-booking');
+  var successName = document.getElementById('success-name');
+  var successPhone = document.getElementById('success-phone');
+  var nameInput = document.getElementById('booking-name');
+  var phoneInput = document.getElementById('booking-phone');
+  var consentInput = document.getElementById('booking-consent');
+  var nameError = document.getElementById('name-error');
+  var phoneError = document.getElementById('phone-error');
+  var consentError = document.getElementById('consent-error');
+  var lastTrigger = null;
+  var currentBooking = { title: 'Пробное занятие', meta: '3 500 ₸ · без абонемента' };
+
+  function setFieldError(input, errorNode, isError) {
+    input.setAttribute('aria-invalid', isError ? 'true' : 'false');
+    errorNode.hidden = !isError;
+  }
+
+  function clearErrors() {
+    setFieldError(nameInput, nameError, false);
+    setFieldError(phoneInput, phoneError, false);
+    setFieldError(consentInput, consentError, false);
+  }
+
+  function openModal(trigger) {
+    lastTrigger = trigger;
+    currentBooking.title = trigger.getAttribute('data-booking-title') || 'Пробное занятие';
+    currentBooking.meta = trigger.getAttribute('data-booking-meta') || '3 500 ₸ · без абонемента';
+    contextTitle.textContent = currentBooking.title;
+    contextMeta.textContent = currentBooking.meta;
+
+    form.reset();
+    clearErrors();
+    form.hidden = false;
+    success.hidden = true;
+    modal.hidden = false;
+    document.body.classList.add('is-locked');
+    modal.scrollTop = 0;
+    panel.scrollTop = 0;
+    window.requestAnimationFrame(function () { panel.focus(); });
+  }
+
+  function closeModal() {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove('is-locked');
+    var triggerVisible = lastTrigger && document.contains(lastTrigger) && lastTrigger.offsetWidth > 0 && lastTrigger.offsetHeight > 0;
+    if (triggerVisible) {
+      lastTrigger.focus();
+    } else {
+      var menuFallback = document.querySelector('.menu-toggle');
+      if (menuFallback && menuFallback.offsetWidth > 0) menuFallback.focus();
+    }
+  }
+
+  function trapFocus(event) {
+    var focusable = Array.prototype.slice.call(panel.querySelectorAll(
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )).filter(function (el) {
+      return el.offsetWidth > 0 || el.offsetHeight > 0 || el === document.activeElement;
+    });
+    if (!focusable.length) {
+      event.preventDefault();
+      panel.focus();
+      return;
+    }
+    var first = focusable[0];
+    var last = focusable[focusable.length - 1];
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === panel)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  document.addEventListener('click', function (event) {
+    var bookingTrigger = event.target.closest('[data-booking]');
+    if (bookingTrigger) {
+      openModal(bookingTrigger);
+      return;
+    }
+    if (event.target.closest('[data-close-modal]')) closeModal();
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (modal.hidden) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeModal();
+    }
+    if (event.key === 'Tab') trapFocus(event);
+  });
+
+  function validateForm() {
+    var valid = true;
+    var firstInvalid = null;
+
+    if (nameInput.value.trim().length < 2) {
+      setFieldError(nameInput, nameError, true);
+      valid = false;
+      firstInvalid = firstInvalid || nameInput;
+    } else {
+      setFieldError(nameInput, nameError, false);
+    }
+
+    if (phoneInput.value.replace(/\D/g, '').length < 10) {
+      setFieldError(phoneInput, phoneError, true);
+      valid = false;
+      firstInvalid = firstInvalid || phoneInput;
+    } else {
+      setFieldError(phoneInput, phoneError, false);
+    }
+
+    if (!consentInput.checked) {
+      setFieldError(consentInput, consentError, true);
+      valid = false;
+      firstInvalid = firstInvalid || consentInput;
+    } else {
+      setFieldError(consentInput, consentError, false);
+    }
+
+    if (firstInvalid) firstInvalid.focus();
+    return valid;
+  }
+
+  nameInput.addEventListener('input', function () {
+    if (nameInput.value.trim().length >= 2) setFieldError(nameInput, nameError, false);
+  });
+  phoneInput.addEventListener('input', function () {
+    if (phoneInput.value.replace(/\D/g, '').length >= 10) setFieldError(phoneInput, phoneError, false);
+  });
+  consentInput.addEventListener('change', function () {
+    if (consentInput.checked) setFieldError(consentInput, consentError, false);
+  });
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (!validateForm()) return;
+
+    successBooking.textContent = currentBooking.title + ' · ' + currentBooking.meta;
+    successName.textContent = nameInput.value.trim();
+    successPhone.textContent = phoneInput.value.trim();
+    form.hidden = true;
+    success.hidden = false;
+    panel.scrollTop = 0;
+    success.focus();
+  });
+
+  /* ---------- mobile menu ---------- */
+  var menuToggle = document.querySelector('.menu-toggle');
+  var mobileMenu = document.getElementById('mobile-menu');
+
+  function setMenu(open) {
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuToggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    mobileMenu.hidden = !open;
+  }
+
+  menuToggle.addEventListener('click', function () {
+    setMenu(mobileMenu.hidden);
+  });
+
+  mobileMenu.addEventListener('click', function (event) {
+    if (event.target.closest('a') || event.target.closest('[data-booking]')) setMenu(false);
+  });
+
+  document.addEventListener('click', function (event) {
+    if (!mobileMenu.hidden && !event.target.closest('#mobile-menu') && !event.target.closest('.menu-toggle')) {
+      setMenu(false);
+    }
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !mobileMenu.hidden) {
+      setMenu(false);
+      menuToggle.focus();
+    }
+  });
+
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 1079 && !mobileMenu.hidden) setMenu(false);
+  });
+})();
+</script>
+
+
+</body>
+</html>
