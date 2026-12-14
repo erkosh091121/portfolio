@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#F6F7F3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>
     (function () {
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -19,18 +19,18 @@
   </script>
   <style>
     :root {
-      --bg: #F6F7F3;
-      --ink: #10231C;
-      --accent: #2E7D5B;
-      --accent-strong: #235F46;
-      --mint: #DDF0E5;
+      --bg: #F3F5F6;
+      --ink: #14232E;
+      --accent: #1D5A8A;
+      --accent-strong: #17496F;
+      --mint: #DCE7EE;
       --white: #FFFFFF;
       --danger: #9E2F24;
-      --line: #C8D2CB;
-      --line-strong: #74877D;
-      --line-dark: rgba(246, 247, 243, 0.24);
+      --line: #C6D2DA;
+      --line-strong: #647A89;
+      --line-dark: rgba(243, 245, 246, 0.24);
       --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-      --font-body: "Manrope", "Segoe UI", Arial, sans-serif;
+      --font-body: "Golos Text", "Segoe UI", Arial, sans-serif;
       --pad: clamp(20px, 3.89vw, 56px);
       --gutter: clamp(16px, 1.67vw, 24px);
       --section-y: clamp(56px, 7.8vw, 112px);
@@ -1347,7 +1347,7 @@
     </div>
     <p class="footer__wordmark" aria-hidden="true">БЕЛЫЙ</p>
     <div class="footer__bottom">
-      <p class="footer__legal">© 2026 БЕЛЫЙ — демо-проект портфолио. Цены и услуги — образец для показа дизайна. Демо-фото: Unsplash.</p>
+      <p class="footer__legal">© 2026 Клиника БЕЛЫЙ. Демонстрационный сайт: анкеты не отправляются, цены и услуги — образец оформления. Фотографии — Unsplash.</p>
       <a class="footer__back" href="../">← Все проекты</a>
     </div>
   </div>
@@ -1941,7 +1941,7 @@
   .hero{padding-top:clamp(8px,1vw,16px)}
   .hero__grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);align-items:start}
   .hero__media{grid-column:1/-1;grid-row:1;padding:0;background:transparent}
-  .hero__photo img{height:clamp(320px,44vw,600px);object-position:50% 55%}
+  .hero__photo img{height:clamp(300px,38vw,545px);object-position:50% 55%}
   .hero__caption{padding:14px 0 0}
   .hero__copy{grid-column:1/span 8;grid-row:2;position:relative;z-index:2;margin-top:calc(clamp(46px,7vw,120px) * -1);padding:clamp(20px,3.2vw,44px) clamp(18px,3.6vw,56px) 0 0;background:var(--bg)}
   .hero__title{font-size:clamp(3rem,8.1vw,7.4rem);line-height:.82}
@@ -1956,6 +1956,58 @@
     .hero__body{grid-template-columns:1fr;gap:22px;margin-top:22px}
     .hero__actions{flex-direction:row;flex-wrap:wrap}
     .hero__facts{margin-top:26px}
+  }
+</style>
+<style>
+  /* Клинический мастхед: центрированное имя клиники, навигация — второй строкой */
+  @media (min-width: 861px) {
+    .site-header { padding: 0; border-bottom: 1px solid var(--line); background: var(--bg); }
+    .site-header__inner {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      grid-template-areas: "phone brand cta" "nav nav nav";
+      align-items: center;
+      gap: 0;
+      padding-top: 18px;
+    }
+    .site-phone { grid-area: phone; justify-self: start; align-self: center; font-size: 14px; letter-spacing: 0.03em; }
+    .brand { grid-area: brand; align-items: center; text-align: center; margin-inline: auto; }
+    .brand__name { font-size: clamp(2rem, 2.7vw, 2.6rem); letter-spacing: 0.22em; }
+    .brand__sub { margin-top: 8px; font-size: 10px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; }
+    .site-header__cta { grid-area: cta; display: inline-flex; justify-self: end; align-self: center; }
+    .site-nav {
+      grid-area: nav; width: 100%; margin: 18px 0 0; padding: 12px 0 14px;
+      justify-content: center; gap: clamp(22px, 3vw, 46px);
+      border-top: 1px solid var(--line);
+    }
+    .site-nav a {
+      font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent-strong); text-underline-offset: 7px;
+    }
+  }
+
+  /* Футер-карта: тёмная сине-зелёная плашка, контакты в рамке */
+  .footer { background: #122A38; color: #EAF1F5; border-top: 6px solid var(--accent); }
+  .footer__contacts { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 72px); }
+  .footer__title { font-weight: 500; letter-spacing: -0.01em; }
+  .footer__lead { color: #A9C3D2; }
+  .footer__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0;
+    border: 1px solid var(--line-dark);
+  }
+  .footer__item { padding: 20px 22px; }
+  .footer__item + .footer__item { border-left: 1px solid var(--line-dark); }
+  .footer__item:nth-child(n+3) { border-top: 1px solid var(--line-dark); }
+  .footer__item:nth-child(3) { border-left: 0; }
+  .footer__item dt { font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #8FB4C8; }
+  .footer__item dd { font-size: 17px; }
+  .footer__wordmark { display: none; }
+  .footer__bottom { margin-top: clamp(40px, 5vw, 64px); padding-top: 22px; border-top: 1px solid var(--line-dark); }
+  .footer__legal { color: #A9C3D2; }
+  @media (max-width: 700px) {
+    .footer__contacts { grid-template-columns: 1fr; }
+    .footer__list { grid-template-columns: 1fr; }
+    .footer__item + .footer__item { border-left: 0; border-top: 1px solid var(--line-dark); }
   }
 </style>
 </body>

@@ -11,12 +11,12 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0A0A0A;
+  --bg:#080808;
   --ink:#F5F5F0;
-  --lime:#D8FF3E;
+  --lime:#CCFF00;
   --surface:#1C1C1C;
   --muted:#A3A39B;
   --line:#2E2E2E;
@@ -24,7 +24,7 @@
   --pad:clamp(20px,4.4vw,64px);
   --container:1440px;
   --font-display:"Unbounded","Arial Black",Impact,sans-serif;
-  --font-body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  --font-body:"Space Grotesk","Segoe UI",Arial,sans-serif;
   --ease:cubic-bezier(.22,.61,.36,1);
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -883,8 +883,9 @@ ul,ol{margin:0;padding:0;list-style:none}
       <a class="back-link" href="../">← Все проекты</a>
     </div>
     <div class="footer-word" aria-hidden="true">ПУЛЬС<span class="dot">.</span></div>
+    <a class="footer-phone" href="tel:+77000000000">+7 700 000 00 00</a>
     <div class="footer-bottom">
-      <p>© 2026 ПУЛЬС — демо-проект портфолио. Цены и расписание — образец для показа дизайна. Демо-фото: Unsplash.</p>
+      <p>© 2026 ПУЛЬС · фитнес-студия. Демо-версия сайта: расписание и цены — пример, заявки не уходят на сервер. Снимки — Unsplash.</p>
       <p class="footer-meta">Алматы · демо</p>
     </div>
   </div>
@@ -1325,7 +1326,51 @@ ul,ol{margin:0;padding:0;list-style:none}
   });
 })();
 </script>
-
-
+<style>
+/* --- acid inverse: lime header slab, black-on-lime footer --- */
+.site-header{background:var(--lime);border-bottom:0}
+.brand__name{color:#080808}
+.brand__name .dot{color:#080808;opacity:.55}
+.brand__sub{color:rgba(8,8,8,.68)}
+.nav a{color:rgba(8,8,8,.72)}
+.nav a::after{background:#080808}
+.nav a:hover{color:#080808}
+.header-phone{color:#080808}
+.header-phone:hover{color:#080808;text-decoration:underline;text-underline-offset:4px}
+.header-cta{background:#080808;color:var(--lime);letter-spacing:.06em}
+.header-cta:hover{background:var(--lime);color:#080808;box-shadow:inset 0 0 0 1px #080808}
+.header-cta:focus-visible{outline-color:#080808}
+.menu-toggle{border-color:rgba(8,8,8,.35)}
+.menu-toggle span{background:#080808}
+.mobile-menu{background:var(--lime);border-bottom:0;color:#080808}
+.mobile-menu nav a{color:#080808;border-top-color:rgba(8,8,8,.22)}
+.mobile-menu nav a:last-child{border-bottom-color:rgba(8,8,8,.22)}
+.mobile-menu nav a span{color:#080808;opacity:.55}
+.mobile-menu__phone{color:#080808}
+.mobile-menu__cta{background:#080808;color:var(--lime)}
+.mobile-menu__cta:hover{background:#080808;color:var(--lime)}
+.site-footer{background:var(--lime);color:#080808;border-top:0}
+.footer-top{border-bottom-color:rgba(8,8,8,.24)}
+.footer-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px clamp(20px,3vw,40px);width:100%}
+.footer-nav a{font-family:var(--font-display);font-size:clamp(18px,1.9vw,26px);font-weight:700;line-height:1.1;letter-spacing:-.04em;text-transform:uppercase;color:#080808}
+.footer-nav a:hover{color:#080808;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.back-link{color:#080808;font-weight:700;justify-self:end}
+.back-link:hover{color:#080808;text-decoration:underline;text-underline-offset:5px}
+.footer-word{display:none}
+.footer-phone{display:block;margin:clamp(22px,3vw,38px) 0 0;font-family:var(--font-display);font-weight:800;font-size:clamp(24px,6vw,76px);line-height:.95;letter-spacing:-.055em;color:#080808;white-space:nowrap}
+.footer-phone:hover{color:#080808;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
+.footer-bottom{border-top:1px solid rgba(8,8,8,.24);margin-top:clamp(18px,2.4vw,28px);padding:20px 0 38px}
+.footer-bottom p{color:#080808}
+.footer-bottom .footer-meta{color:#080808;font-weight:600}
+@media (max-width:760px){
+  .footer-top{gap:18px}
+  .footer-nav{grid-template-columns:1fr 1fr}
+  .back-link{justify-self:start}
+}
+@media (max-width:520px){
+  .footer-nav{grid-template-columns:1fr}
+  .footer-phone{font-size:clamp(22px,7.2vw,32px)}
+}
+</style>
 </body>
 </html>

@@ -11,19 +11,20 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23101010'/%3E%3Cpath d='M14 18h36v10H26v8h24v10H14z' fill='%23FF5A1F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');</script>
 <style>
 :root{
   --bg:#101010;
   --surface:#1A1A1A;
   --ink:#F2F0EA;
-  --accent:#FF5A1F;
+  --accent:#FF4D00;
   --grey:#8C8C8C;
   --line:#2A2A2A;
   --line-strong:#3A3A3A;
-  --font-body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --font-body:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;
   --font-display:"Oswald","Arial Narrow",Impact,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,monospace;
   --pad:clamp(18px,4.2vw,56px);
   --ease:cubic-bezier(.2,.65,.25,1);
 }
@@ -787,6 +788,7 @@ html.js .reveal.is-visible{opacity:1;transform:none}
       <a class="all-projects" href="../">← Все проекты</a>
     </div>
     <div class="footer-mark" aria-hidden="true">ЦЕХ<span class="dot">.</span></div>
+    <a class="footer-phone" href="tel:+77000000000">+7 700 000 00 00</a>
     <div class="footer-bottom">
       <p>© 2026 ЦЕХ — демо-проект портфолио. Цены и услуги — образец для показа дизайна. Демо-фото: Unsplash.</p>
       <span class="footer-sig">Алматы · 2026</span>
@@ -1203,6 +1205,39 @@ html.js .reveal.is-visible{opacity:1;transform:none}
   .hero h1{font-size:clamp(54px,15.4vw,72px)}
   .hero-tag{display:none}
 }
+</style>
+<style>
+/* --- work-order identity: orange utility bar, numbered nav, orange footer --- */
+.utility{background:var(--accent);border-bottom:1px solid #C93C00}
+.utility-in{color:#101010;font-family:var(--font-mono);font-weight:500;letter-spacing:.08em}
+.utility-in i{background:#101010}
+.site-header{border-bottom:4px solid var(--accent)}
+.header-in{min-height:82px}
+.brand-word{font-size:36px;letter-spacing:.02em}
+.brand-sub{font-family:var(--font-mono);font-size:8px;letter-spacing:.28em}
+.nav{counter-reset:navitem}
+.nav a{display:inline-flex;align-items:baseline;gap:6px;font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.07em}
+.nav a::before{counter-increment:navitem;content:"0" counter(navitem);font-size:9px;color:var(--accent);letter-spacing:0}
+.phone{font-family:var(--font-mono);font-size:12px}
+.btn{font-family:var(--font-mono);letter-spacing:.08em}
+.label,.hero-facts dt,.calc-group legend,.footer-sig,.all-projects{font-family:var(--font-mono)}
+.site-footer{background:var(--accent);color:#101010}
+.footer-top{border-bottom-color:rgba(16,16,16,.28)}
+.footer-top .brand-sub{color:rgba(16,16,16,.66)}
+.all-projects{color:#101010;border-bottom-color:rgba(16,16,16,.5)}
+.footer-mark{display:none}
+.footer-phone{display:block;margin-top:clamp(26px,3.6vw,48px);padding:clamp(16px,2.6vw,30px) 0 clamp(14px,2.2vw,24px);border-top:2px solid #101010;border-bottom:1px solid rgba(16,16,16,.35);font:700 clamp(30px,7vw,96px)/.95 var(--font-mono);letter-spacing:-.04em;color:#101010;white-space:nowrap}
+.footer-phone:hover{color:#F2F0EA}
+.footer-bottom{border-top:0;background:transparent;color:#101010;padding-top:20px}
+.footer-bottom p{max-width:64ch}
+.footer-sig{color:#101010;font-weight:500}
+@media(max-width:1100px){.nav a::before{display:none}}
+@media(max-width:700px){
+  .header-in{min-height:66px}
+  .brand-word{font-size:26px}
+  .footer-phone{font-size:clamp(26px,7.4vw,40px)}
+}
+@media(max-width:480px){.brand-word{font-size:23px}}
 </style>
 </body>
 </html>
