@@ -425,7 +425,7 @@
     var btn = form.querySelector('button[type=submit]');
     btn.disabled = true; btn.textContent = 'Отправляем…';
     var body = new URLSearchParams({
-      name: name, phone: phone, booking_date: date, booking_time: time,
+      name: name, phone: phone, date: date, time: time,
       guests: el.guests.value, zone: zone, comment: el.comment.value.trim(),
       consent: 'on', consent_at: new Date().toISOString(),
       brand: 'BARBER', source_page: 'barber'

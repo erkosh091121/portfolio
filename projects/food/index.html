@@ -386,8 +386,8 @@
     var body = new URLSearchParams({
       name: name,
       phone: phone,
-      booking_date: today.getFullYear() + '-' + p(today.getMonth()+1) + '-' + p(today.getDate()),
-      booking_time: resolveTime(el.time.value),
+      date: today.getFullYear() + '-' + p(today.getMonth()+1) + '-' + p(today.getDate()),
+      time: resolveTime(el.time.value),
       guests: String(t.count),
       zone: 'Доставка · ' + t.total + ' ₸',
       comment: ('Адрес: ' + address + ' | Заказ: ' + order + ' | ' + el.comment.value.trim()).slice(0, 300),
