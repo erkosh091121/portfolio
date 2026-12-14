@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
@@ -69,12 +69,6 @@
   a{color:inherit;text-decoration:none}
   button{font:inherit;cursor:pointer}
   .container{width:min(1160px, calc(100% - 48px));margin-inline:auto}
-  .eyebrow{
-    display:inline-flex;align-items:center;gap:10px;
-    font-size:12px;letter-spacing:.18em;text-transform:uppercase;
-    color:var(--terra);font-weight:600;
-  }
-  .eyebrow::before{content:"";width:28px;height:1px;background:var(--terra)}
   h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;letter-spacing:-.01em}
   h2{font-size:clamp(32px,4.5vw,52px)}
   .section{padding:clamp(64px,9vw,112px) 0}
@@ -95,50 +89,49 @@
   .btn-dark:hover{background:#1b120d}
   :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
 
-  /* HEADER */
-  header{
-    position:fixed;inset:0 0 auto 0;z-index:50;
-    transition:background .3s ease, box-shadow .3s ease, padding .3s ease;
-    padding:18px 0;
-  }
-  header.scrolled{background:rgba(247,242,234,.94);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line);padding:12px 0}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* HEADER — plain type over the photograph */
+  header{position:absolute;inset:0 0 auto 0;z-index:50;padding:22px 0;color:#f7f2ea}
   .nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
-  .logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:.14em;color:#fff;transition:color .3s}
-  header.scrolled .logo{color:var(--ink)}
-  .logo-mark{width:34px;height:34px;border-radius:50%;background:var(--terra);display:grid;place-items:center;color:#fff;font-family:var(--serif);font-size:17px;letter-spacing:0;flex:none}
-  .nav-links{display:flex;gap:30px;align-items:center}
-  .nav-links a{font-size:14px;font-weight:500;color:rgba(255,255,255,.9);transition:color .2s;position:relative}
-  header.scrolled .nav-links a{color:var(--brown)}
-  .nav-links a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1px;background:currentColor;transition:width .25s}
-  .nav-links a:hover::after{width:100%}
-  .nav-cta{padding:11px 22px;font-size:14px}
-  .burger{display:none;background:none;border:0;padding:8px;color:#fff}
-  header.scrolled .burger{color:var(--ink)}
+  .logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:20px;font-weight:700;letter-spacing:.16em;color:#f7f2ea}
+  .logo-mark{width:30px;height:30px;border:1.5px solid rgba(247,242,234,.65);border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:15px;letter-spacing:0;flex:none}
+  .nav-links{display:flex;gap:clamp(16px,2.4vw,34px);align-items:center}
+  .nav-links a{font-size:13.5px;font-weight:500;color:rgba(247,242,234,.9);padding-bottom:3px;border-bottom:1px solid transparent;transition:border-color .2s,color .2s}
+  .nav-links a:hover{border-bottom-color:currentColor;color:#fff}
+  .nav-cta{display:none}
+  .burger{display:none;background:none;border:0;padding:8px;color:#f7f2ea}
   .burger span{display:block;width:22px;height:2px;background:currentColor;margin:4px 0;transition:.3s}
 
-  /* HERO */
+  /* HERO — the place carries the page, the name carries the bottom */
   .hero{
-    position:relative;min-height:min(100svh, 980px);display:flex;align-items:flex-end;
-    padding:140px 0 72px;color:#fff;overflow:hidden;
-    background:linear-gradient(160deg,#4a352a,#2A1E17 60%);
+    position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;
+    padding:112px 0 26px;color:#fff;overflow:hidden;background:var(--ink);
   }
   .hero-media{position:absolute;inset:0;z-index:0}
-  .hero-media img{width:100%;height:100%;object-fit:cover;opacity:.72;transform:scale(1.04)}
+  .hero-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
   .hero-media::after{
     content:"";position:absolute;inset:0;
-    background:linear-gradient(180deg, rgba(42,30,23,.72) 0%, rgba(42,30,23,.28) 42%, rgba(42,30,23,.9) 100%);
+    background:linear-gradient(180deg, rgba(20,14,10,.72) 0%, rgba(20,14,10,.16) 34%, rgba(20,14,10,.2) 60%, rgba(20,14,10,.9) 100%);
   }
-  .hero-inner{position:relative;z-index:1;max-width:1000px}
-  .hero h1{
-    font-size:clamp(42px,6.6vw,88px);
-    margin:18px 0 22px;letter-spacing:-.02em;
+  .hero-inner{position:relative;z-index:1}
+  .hero-lead{display:flex;justify-content:space-between;align-items:flex-end;gap:clamp(18px,4vw,48px);flex-wrap:wrap;margin-bottom:clamp(16px,2.6vw,30px)}
+  .hero-lead p{font-family:var(--serif);font-weight:500;font-size:clamp(19px,2.4vw,30px);line-height:1.2;letter-spacing:-.01em;max-width:24ch;text-wrap:balance}
+  .hero-lead .btn{background:#f7f2ea;color:var(--ink);border-radius:0;padding:14px 24px;font-size:14px}
+  .hero-lead .btn:hover{background:var(--terra);color:#fff;transform:none}
+  .hero-word{
+    display:block;font-family:var(--serif);font-weight:700;
+    font-size:clamp(84px,20vw,300px);line-height:.7;letter-spacing:-.055em;
+    margin-left:-.035em;white-space:nowrap;
   }
-  .hero h1 em{font-style:italic;color:var(--gold)}
-  .hero p{font-size:clamp(16px,2vw,19px);color:rgba(255,255,255,.82);max-width:520px;margin-bottom:34px}
-  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
-  .hero-facts{display:flex;gap:36px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.2);padding-top:24px}
-  .fact b{display:block;font-family:var(--serif);font-size:30px;line-height:1;color:#fff}
-  .fact span{font-size:13px;color:rgba(255,255,255,.7);letter-spacing:.04em}
+  .hero-meta{
+    display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+    margin-top:clamp(16px,2.2vw,28px);padding-top:14px;
+    border-top:1px solid rgba(247,242,234,.28);
+    font-size:13px;color:rgba(247,242,234,.75);
+  }
+  .hero-meta b{color:#fff;font-weight:600}
+  .hero-meta span{display:inline-flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 
   /* STRIP */
   .strip{background:var(--ink);color:var(--cream);padding:18px 0;overflow:hidden}
@@ -187,8 +180,6 @@
 
   /* REVIEWS */
   .reviews{background:var(--ink);color:var(--cream)}
-  .reviews .eyebrow{color:var(--gold)}
-  .reviews .eyebrow::before{background:var(--gold)}
   .reviews .section-head p{color:rgba(247,242,234,.65)}
   .review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   .review{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column}
@@ -288,14 +279,15 @@
     .burger{display:block}
     .nav-links.open{
       display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;
-      gap:0;background:var(--cream);padding:12px 18px 20px;box-shadow:0 20px 40px rgba(42,30,23,.18);
+      gap:0;background:#1a120e;padding:8px 20px 18px;
     }
-    .nav-links.open a{color:var(--brown);padding:13px 0;border-bottom:1px solid var(--line);width:100%}
-    .hero{min-height:min(92svh, 760px);padding-bottom:56px}
-    .hero h1{font-size:clamp(38px,11vw,54px)}
-    .hero h1 br{display:none}
-    .hero-facts{gap:24px}
-    .fact b{font-size:24px}
+    .nav-links.open a{color:#f7f2ea;padding:13px 0;border-bottom:1px solid rgba(247,242,234,.15);width:100%}
+    .hero{min-height:100svh;padding:92px 0 92px}
+    .hero-word{font-size:clamp(70px,25vw,150px)}
+    .hero-lead{margin-bottom:14px}
+    .hero-lead p{font-size:18px;max-width:20ch}
+    .hero-lead .btn{padding:12px 18px}
+    .hero-meta{font-size:12px;gap:10px}
     .gallery-grid{grid-template-rows:repeat(2,160px)}
     .field-row{grid-template-columns:1fr}
     .mobile-bar{display:flex}
@@ -314,13 +306,11 @@
       <span class="logo-mark">M</span>MOKKA
     </a>
     <nav class="nav-links" id="navLinks" aria-label="Основная навигация">
-      <a href="#about">О нас</a>
       <a href="#menu">Меню</a>
+      <a href="#about">О нас</a>
       <a href="#gallery">Галерея</a>
-      <a href="#reviews">Отзывы</a>
       <a href="#contact">Контакты</a>
     </nav>
-    <a href="#contact" class="btn btn-primary nav-cta">Забронировать</a>
     <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
     </button>
@@ -336,17 +326,15 @@
            alt="Чашка свежего кофе на деревянном столе" fetchpriority="high">
     </div>
     <div class="container hero-inner">
-      <span class="eyebrow" style="color:var(--gold)">Алматы · Достык 132</span>
-      <h1>Кофе, ради которого<br> стоит выйти <em>из дома</em></h1>
-      <p>Обжариваем зёрна каждую неделю, готовим на профессиональной технике и любим, когда гости остаются подольше.</p>
-      <div class="hero-actions">
-        <a href="#contact" class="btn btn-primary">Забронировать столик</a>
-        <a href="#menu" class="btn btn-ghost">Смотреть меню</a>
+      <div class="hero-lead">
+        <p>Кофе, ради которого стоит выйти из дома. Обжариваем каждую неделю, наливаем без спешки.</p>
+        <a href="#contact" class="btn">Забронировать столик</a>
       </div>
-      <div class="hero-facts">
-        <div class="fact"><b>4.9</b><span>рейтинг в 2ГИС</span></div>
-        <div class="fact"><b>08:00</b><span>открываемся</span></div>
-        <div class="fact"><b>7 лет</b><span>варим кофе</span></div>
+      <h1 class="hero-word">MOKKA<span class="vh"> — кофейня на Достык 132, Алматы</span></h1>
+      <div class="hero-meta">
+        <span><b>Достык 132</b> · Алматы</span>
+        <span><b>08:00—22:00</b> ежедневно</span>
+        <span><b>4.9</b> рейтинг в 2ГИС</span>
       </div>
     </div>
   </section>
@@ -370,7 +358,6 @@
         <div class="about-badge"><span><b>35</b>посадочных<br>мест</span></div>
       </div>
       <div class="about-text reveal">
-        <span class="eyebrow">О кофейне</span>
         <h2 style="margin:14px 0 20px">Место, где<br>замедляется время</h2>
         <p>MOKKA — небольшая кофейня в самом центре Алматы. Мы сами выбираем зерно, обжариваем его малыми партиями и настраиваем помол под каждую чашку.</p>
         <p>Здесь можно поработать с ноутбуком у окна, встретиться с друзьями за завтраком или просто выпить эспрессо на ходу — мы открыты с восьми утра.</p>
@@ -388,7 +375,6 @@
   <section class="section menu" id="menu">
     <div class="container">
       <div class="section-head reveal">
-        <span class="eyebrow">Меню</span>
         <h2 style="margin-top:14px">Что попробовать</h2>
         <p>Классика и авторские напитки. Цены указаны в тенге, порции — стандартные.</p>
       </div>
@@ -449,7 +435,6 @@
   <section class="section" id="gallery">
     <div class="container">
       <div class="section-head reveal">
-        <span class="eyebrow">Галерея</span>
         <h2 style="margin-top:14px">Атмосфера MOKKA</h2>
         <p>Тёплый свет, дерево, живые растения и запах свежего кофе.</p>
       </div>
@@ -466,7 +451,6 @@
   <section class="section reviews" id="reviews">
     <div class="container">
       <div class="section-head reveal">
-        <span class="eyebrow">Отзывы</span>
         <h2 style="margin-top:14px">Что говорят гости</h2>
         <p>Средняя оценка 4.9 из 5 по отзывам в 2ГИС и Google.</p>
       </div>
@@ -494,7 +478,6 @@
   <section class="section" id="contact">
     <div class="container contact-grid">
       <div class="reveal">
-        <span class="eyebrow">Контакты</span>
         <h2 style="margin:14px 0 18px">Заходите<br>в гости</h2>
         <p style="color:var(--muted);max-width:420px">Мы в центре Алматы, в двух минутах от парка. Бронирование — по форме или звонком.</p>
 

@@ -326,29 +326,74 @@ function init(){
   renderer.setClearColor(0x000000, 0);
 
   const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x08090a, light ? 0.06 : 0.048);
   const camera = new THREE.PerspectiveCamera(52, innerWidth / innerHeight, .1, 100);
   camera.position.set(0, 0, 6);
 
   const group = new THREE.Group();
   scene.add(group);
 
-  const geo = new THREE.IcosahedronGeometry(1.6, profile.detail);
-  const wire = new THREE.LineSegments(
-    new THREE.WireframeGeometry(geo),
-    new THREE.LineBasicMaterial({ color: 0xc8ff3d, transparent: true, opacity: .3 })
-  );
-  group.add(wire);
+  /* --- свет: даёт объём и материал, а не плоский силуэт --- */
+  const keyLight = new THREE.DirectionalLight(0xdcff8a, 4.2);
+  keyLight.position.set(3.4, 4.6, 4.8);
+  const rimLight = new THREE.DirectionalLight(0x5f8dff, 3.4);
+  rimLight.position.set(-5, -2.2, -4);
+  const glow = new THREE.PointLight(0xc8ff3d, 7, 16, 2);
+  glow.position.set(0, -2.6, 2.2);
+  const hemi = new THREE.HemisphereLight(0x8fb4ff, 0x1b2408, .28);
+  scene.add(keyLight, rimLight, glow, hemi);
 
-  const solid = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({
-    color: 0x0d1208, transparent: true, opacity: .92
+  /* --- ядро: гранёный металл --- */
+  const coreGeo = new THREE.IcosahedronGeometry(1.5, light ? 2 : 3);
+  const solid = new THREE.Mesh(coreGeo, new THREE.MeshStandardMaterial({
+    color: 0x151d10, roughness: .3, metalness: .35, flatShading: true,
+    emissive: 0x0a1004, emissiveIntensity: .4
   }));
   group.add(solid);
 
+  const edges = new THREE.LineSegments(
+    new THREE.EdgesGeometry(coreGeo, 16),
+    new THREE.LineBasicMaterial({ color: 0xd4ff6a, transparent: true, opacity: .9 })
+  );
+  group.add(edges);
+
   const shell = new THREE.LineSegments(
-    new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(2.6, 1)),
-    new THREE.LineBasicMaterial({ color: 0x3a4a22, transparent: true, opacity: .22 })
+    new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(2.05, 1)),
+    new THREE.LineBasicMaterial({ color: 0x8fae52, transparent: true, opacity: .16 })
   );
   group.add(shell);
+
+  /* --- кольца-орбиты --- */
+  const rings = new THREE.Group();
+  [[2.24, .52, .3, .72, .013], [2.68, -.34, 1.05, .46, .009], [3.08, .92, -.62, .34, .007]]
+    .forEach(function(spec, i){
+      const t = new THREE.Mesh(
+        new THREE.TorusGeometry(spec[0], spec[4], 6, light ? 78 : 150),
+        new THREE.MeshBasicMaterial({ color: i === 0 ? 0xc8ff3d : (i === 1 ? 0x93b356 : 0x67823f), transparent: true, opacity: spec[3] })
+      );
+      t.rotation.set(spec[1], spec[2], 0);
+      rings.add(t);
+    });
+  group.add(rings);
+
+  /* --- спутники --- */
+  const sats = [];
+  const satGeo = new THREE.OctahedronGeometry(.1, 0);
+  for (let i = 0; i < 3; i++) {
+    const m = new THREE.Mesh(satGeo, new THREE.MeshStandardMaterial({
+      color: 0xc8ff3d, emissive: 0x6b8520, emissiveIntensity: .9, roughness: .35, metalness: .25
+    }));
+    m.userData = { a: i * 2.1, r: 2.3 + i * .38, s: .45 + i * .2 };
+    group.add(m);
+    sats.push(m);
+  }
+
+  /* --- сетка пола: держит сцену в пространстве --- */
+  const grid = new THREE.GridHelper(28, 28, 0x62802a, 0x2c3a18);
+  grid.position.y = -3.3;
+  grid.material.transparent = true;
+  grid.material.opacity = .6;
+  scene.add(grid);
 
   let pts = null;
   if (!reduce) {
@@ -411,6 +456,9 @@ function init(){
     renderer.setPixelRatio(1);
     if (pts) pts.visible = false;
     shell.visible = false;
+    rings.visible = false;
+    sats.forEach(function(m){ m.visible = false; });
+    grid.visible = false;
   }
 
   function frame(){
@@ -430,6 +478,7 @@ function init(){
     group.rotation.y = smooth * Math.PI * 1.5 + mx * .5 + now * .00005;
     group.rotation.x = -smooth * .6 + my * .3;
     group.position.y = Math.sin(now * .0005) * .08 - smooth * .5;
+    group.position.x = (light ? 0 : 1.55) - smooth * .9;
 
     camera.position.z = 6 - smooth * 3;
     camera.position.x = mx * .4;
@@ -437,6 +486,20 @@ function init(){
     camera.lookAt(0, 0, 0);
 
     if (pts) { pts.rotation.y = -smooth * 1.2; pts.rotation.x = smooth * .5; }
+
+    rings.rotation.z = now * .00006;
+    rings.rotation.x = Math.sin(now * .00018) * .1;
+
+    sats.forEach(function(m){
+      const u = m.userData;
+      const a = u.a + now * .00022 * u.s;
+      m.position.set(Math.cos(a) * u.r, Math.sin(a * 1.35) * .55, Math.sin(a) * u.r);
+      m.rotation.y = a * 2.2;
+      m.rotation.x = a;
+    });
+
+    grid.position.z = (smooth * 4) % 1;
+
 
     renderer.render(scene, camera);
   }

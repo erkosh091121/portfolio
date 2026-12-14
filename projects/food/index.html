@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ГОРЯЧО — доставка еды в Алматы</title>
+<meta name="description" content="ГОРЯЧО — доставка домашней еды по Алматы: плов, лагман, манты, шашлык. Готовим после заказа, привозим за 30 минут.">
+<meta property="og:title" content="ГОРЯЧО — доставка еды в Алматы">
+<meta property="og:description" content="Плов, лагман, манты и шашлык. Готовим после заказа, привозим за 30 минут.">
+<meta name="theme-color" content="#10352a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://mokka-bookings.pages.dev; form-action 'self' https://mokka-bookings.pages.dev; font-src 'self'; base-uri 'self'">
+<link rel="stylesheet" href="../coffee/assets/fonts/fonts.css">
+<style>
+  :root{
+    --field:#10352a; --field-2:#0a241c;
+    --paper:#fff6e2; --paper-2:#ffefd0;
+    --ink:#14201a; --muted:#6d7a6a;
+    --tomato:#f04a26; --mustard:#f5b731;
+    --ff:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    --pad:clamp(14px,2vw,24px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--field);color:var(--ink);font-family:var(--ff);line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit}
+  ::selection{background:var(--mustard);color:var(--ink)}
+  h1,h2,h3{letter-spacing:-.035em;line-height:.92;font-weight:800}
+
+  /* top */
+  .bar{position:sticky;top:0;z-index:50;background:var(--field);color:var(--paper);padding:12px 0}
+  .bar-in{display:flex;align-items:center;justify-content:space-between;gap:14px;width:min(1100px,100% - var(--pad)*2);margin-inline:auto;font-size:14px}
+  .bar b{font-size:15px;letter-spacing:.04em}
+  .bar .right{display:flex;gap:18px;align-items:center}
+  .bar a:hover{color:var(--mustard)}
+  .cart-btn{background:var(--mustard);color:var(--ink);font-weight:700;padding:9px 14px;border:0;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+  .cart-btn:hover{background:var(--tomato);color:#fff}
+
+  /* the sheet — the page is a printed menu */
+  .sheet{
+    width:min(1100px,100% - var(--pad)*2);margin:0 auto clamp(40px,6vw,80px);
+    background:var(--paper);color:var(--ink);
+    padding:clamp(24px,4vw,56px) clamp(18px,4vw,64px) clamp(32px,5vw,64px);
+    position:relative;
+  }
+  .sheet::after{
+    content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;background:var(--paper);
+    -webkit-mask:radial-gradient(14px 14px at 14px 0,#000 98%,transparent) repeat-x;
+    -webkit-mask-size:28px 14px;mask:radial-gradient(14px 14px at 14px 0,#000 98%,transparent) repeat-x;mask-size:28px 14px;
+  }
+
+  .mast{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;border-bottom:10px solid var(--ink);padding-bottom:clamp(16px,3vw,28px)}
+  .mast h1{font-size:clamp(56px,12.5vw,150px);letter-spacing:-.06em;line-height:.8}
+  .mast .side{text-align:right;font-size:14px;line-height:1.5;color:var(--muted);max-width:240px}
+  .mast .side b{display:block;color:var(--ink);font-size:16px}
+  .lead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;padding:clamp(16px,2.5vw,26px) 0}
+  .lead p{font-size:clamp(18px,2vw,24px);line-height:1.25;max-width:30ch;font-weight:600}
+  .lead .badge{background:var(--tomato);color:#fff;font-weight:700;padding:12px 16px;font-size:14px;text-align:center;line-height:1.25}
+  .lead .badge span{display:block;font-size:12px;font-weight:500;opacity:.9}
+  @media(max-width:600px){.lead{grid-template-columns:1fr}.lead .side,.mast .side{text-align:left}}
+
+  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin:clamp(22px,3.4vw,36px) 0 6px}
+  .sec-head h2{font-size:clamp(30px,4.4vw,52px)}
+  .sec-head .note{font-size:13px;color:var(--muted);max-width:34ch}
+
+  /* categories as plain words */
+  .cats{display:flex;gap:20px;flex-wrap:wrap;font-size:15px;margin:14px 0 22px}
+  .cats button{background:none;border:0;padding:0 0 3px;cursor:pointer;color:var(--muted);font-weight:600;border-bottom:3px solid transparent}
+  .cats button:hover{color:var(--ink)}
+  .cats button.on{color:var(--ink);border-bottom-color:var(--tomato)}
+
+  /* menu = printed columns */
+  .menu{columns:2;column-gap:clamp(24px,4vw,56px)}
+  .dish{break-inside:avoid;padding:14px 0 16px;border-bottom:3px solid rgba(20,32,26,.14);display:grid;grid-template-columns:1fr auto;gap:4px 14px}
+  .dish:last-child{border-bottom:0}
+  .dish h3{font-size:19px;line-height:1.15;font-weight:800}
+  .dish .price{font-weight:800;font-size:18px;white-space:nowrap;letter-spacing:-.02em}
+  .dish p{grid-column:1/-1;font-size:14px;color:var(--muted);line-height:1.4;max-width:38ch}
+  .dish .row{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+  .dish .weight{font-size:12px;color:var(--muted)}
+  .add{border:0;background:var(--ink);color:var(--paper);width:34px;height:34px;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
+  .add:hover{background:var(--tomato)}
+  @media(max-width:760px){.menu{columns:1}}
+
+  /* order stub */
+  .order{margin-top:clamp(28px,4vw,50px);background:var(--paper-2);padding:clamp(18px,3vw,34px)}
+  .order-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+  .order-head h2{font-size:clamp(28px,4vw,46px)}
+  .order-head .sum{text-align:right;font-size:14px;color:var(--muted)}
+  .order-head .sum b{display:block;font-size:clamp(22px,3vw,32px);color:var(--ink);letter-spacing:-.03em}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  label{display:block;font-size:12px;font-weight:700;margin-bottom:4px}
+  input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;background:#fff;border:2px solid #d9cfb4;color:var(--ink);border-radius:0;outline:none}
+  input:focus,select:focus,textarea:focus{border-color:var(--ink)}
+  input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--tomato)}
+  textarea{resize:vertical;min-height:70px}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .check{display:flex;gap:10px;align-items:flex-start;margin:12px 0 16px;font-size:13px;line-height:1.4;color:#4b5247}
+  .check input{width:18px;height:18px;flex:0 0 18px;margin-top:1px;accent-color:var(--ink)}
+  .check a{text-decoration:underline}
+  .submit{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .submit button{flex:1 1 220px;border:0;background:var(--ink);color:var(--paper);font-weight:800;font-size:18px;padding:16px;cursor:pointer;letter-spacing:-.01em}
+  .submit button:hover{background:var(--tomato)}
+  .submit small{font-size:13px;color:var(--muted);flex:1 1 180px}
+  .msg{display:none;margin-top:12px;padding:12px;font-size:14px;border:2px solid}
+  .msg.ok{display:block;border-color:#1f6b3f;color:#175332;background:#e6f2e7}
+  .msg.err{display:block;border-color:var(--tomato);color:#8c0f16;background:#fbe9e9}
+  @media(max-width:600px){.grid2{grid-template-columns:1fr}}
+
+  .strip-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(26px,4vw,44px);padding-top:18px;border-top:8px solid var(--ink);font-size:14px}
+  .strip-foot b{font-size:18px;letter-spacing:-.02em}
+  .strip-foot .cols{display:flex;gap:24px;flex-wrap:wrap;color:var(--muted)}
+
+  /* cart drawer = receipt */
+  .scrim{position:fixed;inset:0;background:rgba(10,20,15,.55);opacity:0;pointer-events:none;transition:opacity .25s;z-index:90}
+  .scrim.on{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--paper);color:var(--ink);z-index:100;transform:translateX(102%);transition:transform .3s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column;padding:20px}
+  .drawer.on{transform:none}
+  .drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:8px solid var(--ink);padding-bottom:12px}
+  .drawer-head h3{font-size:26px}
+  .close{background:none;border:0;font-size:30px;line-height:1;cursor:pointer;padding:4px 8px}
+  .items{flex:1;overflow:auto;padding:10px 0}
+  .item{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px 0;border-bottom:2px dashed #ddd3ba;font-size:15px}
+  .item .name{font-weight:700}
+  .item .ctl{display:flex;align-items:center;gap:8px;grid-column:2;grid-row:1/3}
+  .item .ctl button{width:28px;height:28px;border:2px solid var(--ink);background:none;cursor:pointer;font-size:16px;line-height:1}
+  .item .ctl button:hover{background:var(--ink);color:var(--paper)}
+  .item .sum{color:var(--muted);font-size:14px}
+  .empty{color:var(--muted);padding:20px 0;font-size:15px}
+  .drawer-foot{border-top:8px solid var(--ink);padding-top:12px}
+  .line{display:flex;justify-content:space-between;font-size:15px;padding:3px 0;color:var(--muted)}
+  .line.total{font-size:20px;font-weight:800;color:var(--ink);padding-top:8px}
+  .drawer-foot button{width:100%;margin-top:12px;border:0;background:var(--tomato);color:#fff;font-weight:800;font-size:17px;padding:14px;cursor:pointer}
+  .drawer-foot button:disabled{background:#c9c0a8;cursor:not-allowed}
+
+  .mobile-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--ink);color:var(--paper);padding:10px 14px;align-items:center;justify-content:space-between;gap:12px}
+  .mobile-bar b{font-size:17px}
+  .mobile-bar button{background:var(--mustard);color:var(--ink);border:0;padding:11px 18px;font-weight:800;cursor:pointer}
+  @media(max-width:760px){.mobile-bar{display:flex}body{padding-bottom:64px}}
+
+  .r{opacity:1;transform:none}
+  .js .r{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+  .js .r.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.js .r{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<div class="bar">
+  <div class="bar-in">
+    <b>ГОРЯЧО</b>
+    <div class="right">
+      <a href="tel:+77784148546">+7 778 414 85 46</a>
+      <button class="cart-btn" id="cartBtn" type="button">Корзина <span id="cartCount">0</span></button>
+    </div>
+  </div>
+</div>
+
+<main class="sheet">
+  <div class="mast">
+    <h1>ГОРЯЧО</h1>
+    <div class="side">
+      <b>Доставка по Алматы</b>
+      Ежедневно 10:00—22:00<br>
+      Готовим после заказа
+    </div>
+  </div>
+
+  <div class="lead">
+    <p>Плов, лагман, манты и шашлык. Домашняя кухня, которую привозят горячей за 30 минут.</p>
+    <div class="badge">30 минут<span>среднее время доставки</span></div>
+  </div>
+
+  <div class="sec-head">
+    <h2>Меню</h2>
+    <div class="note">Доставка 900 ₸. От 6 000 ₸ — бесплатно.</div>
+  </div>
+
+  <div class="cats" role="tablist" aria-label="Категории меню">
+    <button class="on" data-cat="all" role="tab" aria-selected="true">Всё</button>
+    <button data-cat="hot" role="tab" aria-selected="false">Горячее</button>
+    <button data-cat="meat" role="tab" aria-selected="false">Мясо</button>
+    <button data-cat="light" role="tab" aria-selected="false">Салаты</button>
+    <button data-cat="drink" role="tab" aria-selected="false">Напитки</button>
+  </div>
+
+  <div class="menu" id="menuGrid"></div>
+
+  <section class="order" id="order">
+    <div class="order-head">
+      <h2>Оформление</h2>
+      <div class="sum">Ваш заказ<b id="orderSum">0 ₸</b></div>
+    </div>
+    <form id="orderForm" action="https://mokka-bookings.pages.dev/api/booking" method="post" novalidate>
+      <div class="grid2">
+        <div><label for="name">Имя</label><input id="name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="60" placeholder="Как к вам обращаться"></div>
+        <div><label for="phone">Телефон</label><input id="phone" name="phone" type="tel" autocomplete="tel" required inputmode="tel" maxlength="25" placeholder="+7 700 000 00 00"></div>
+      </div>
+      <div class="grid2">
+        <div><label for="address">Адрес</label><input id="address" name="address" type="text" required maxlength="120" placeholder="Улица, дом, квартира, этаж"></div>
+        <div><label for="time">Когда привезти</label><select id="time" name="time" required>
+          <option value="">Выберите</option>
+          <option value="asap">Как можно скорее</option>
+          <option value="60">Через 1 час</option>
+          <option value="13:00">К 13:00</option>
+          <option value="18:00">К 18:00</option>
+          <option value="20:00">К 20:00</option>
+        </select></div>
+      </div>
+      <div><label for="comment">Комментарий</label><textarea id="comment" name="comment" maxlength="300" placeholder="Домофон, подъезд, без лука и т.п."></textarea></div>
+      <input class="hp" type="text" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="check">
+        <input id="consent" name="consent" type="checkbox" required>
+        <span>Согласен на обработку персональных данных по <a href="../coffee/privacy.html">политике конфиденциальности</a>.</span>
+      </label>
+      <div class="submit">
+        <button type="submit">Заказать доставку</button>
+        <small id="payNote">Оплата картой или наличными курьеру. Заказ подтвердим звонком.</small>
+      </div>
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <div class="strip-foot">
+    <div><b>+7 778 414 85 46</b><br><span class="cols"><span>WhatsApp</span><span>Алматы</span></span></div>
+    <div class="cols">
+      <a href="../coffee/privacy.html">Конфиденциальность</a>
+      <a href="../coffee/terms.html">Условия</a>
+      <a href="../">Все проекты</a>
+    </div>
+  </div>
+</main>
+
+<footer style="color:#a9b8a4;font-size:13px;padding:0 0 28px">
+  <div style="width:min(1100px,100% - 28px);margin-inline:auto;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap">
+    <span>© <span id="y">2026</span> ГОРЯЧО · доставка еды, Алматы</span>
+    <span>Ежедневно 10:00—22:00</span>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Корзина">
+  <div class="drawer-head">
+    <h3>Корзина</h3>
+    <button class="close" id="closeCart" type="button" aria-label="Закрыть">×</button>
+  </div>
+  <div class="items" id="items"><div class="empty">Пока пусто — добавьте блюдо из меню</div></div>
+  <div class="drawer-foot">
+    <div class="line"><span>Блюда</span><span id="sGoods">0 ₸</span></div>
+    <div class="line"><span>Доставка</span><span id="sDeliv">—</span></div>
+    <div class="line total"><span>Итого</span><span id="sTotal">0 ₸</span></div>
+    <button id="toOrder" type="button">Перейти к оформлению</button>
+  </div>
+</aside>
+
+<div class="mobile-bar" id="mbar">
+  <div><b id="mSum">0 ₸</b> · в корзине</div>
+  <button id="mOpen" type="button">Открыть</button>
+</div>
+
+<script>
+(function(){
+  var MENU = [
+    {id:'plov',  cat:'hot',   name:'Плов по-домашнему', desc:'Баранина, рис девзира, жёлтая морковь, чеснок', price:2900, weight:'450 г'},
+    {id:'lagman',cat:'hot',   name:'Лагман вручную',    desc:'Тянутая лапша, говядина, джусай, соус', price:3200, weight:'500 г'},
+    {id:'manty', cat:'hot',   name:'Манты на пару',     desc:'6 шт, баранина с луком, сметана и соус', price:2700, weight:'6 шт'},
+    {id:'shash', cat:'meat',  name:'Шашлык из баранины',desc:'Угли, маринад с зирой, лук и лепёшка', price:3900, weight:'300 г'},
+    {id:'salat', cat:'light', name:'Салат «Ачичук»',    desc:'Томаты, лук, острый перец, зелень', price:1400, weight:'200 г'},
+    {id:'compot',cat:'drink', name:'Компот из урюка',   desc:'Домашний, без сахара, 0,5 л', price:700,  weight:'0,5 л'}
+  ];
+  var DELIVERY = 900, FREE_FROM = 6000;
+  var cart = {};
+  var $ = function(id){ return document.getElementById(id); };
+  var money = function(n){ return n.toLocaleString('ru-RU') + ' ₸'; };
+
+  function renderMenu(cat){
+    var list = MENU.filter(function(m){ return cat === 'all' || m.cat === cat; });
+    $('menuGrid').innerHTML = list.map(function(m){
+      return '<article class="dish">'
+        + '<h3>' + m.name + '</h3><div class="price">' + money(m.price) + '</div>'
+        + '<p>' + m.desc + '</p>'
+        + '<div class="row"><span class="weight">' + m.weight + '</span>'
+        + '<button class="add" type="button" data-add="' + m.id + '" aria-label="Добавить ' + m.name + '">+</button></div>'
+        + '</article>';
+    }).join('');
+  }
+
+  function totals(){
+    var goods = 0, count = 0;
+    MENU.forEach(function(m){ var q = cart[m.id] || 0; goods += q * m.price; count += q; });
+    var deliv = count ? (goods >= FREE_FROM ? 0 : DELIVERY) : 0;
+    return { goods: goods, count: count, deliv: deliv, total: goods + deliv };
+  }
+
+  function sync(){
+    var t = totals();
+    $('cartCount').textContent = t.count;
+    $('orderSum').textContent = money(t.total);
+    $('mSum').textContent = money(t.total);
+    $('sGoods').textContent = money(t.goods);
+    $('sDeliv').textContent = t.count ? (t.deliv ? money(t.deliv) : 'бесплатно') : '—';
+    $('sTotal').textContent = money(t.total);
+    var list = MENU.filter(function(m){ return cart[m.id]; });
+    $('items').innerHTML = list.length ? list.map(function(m){
+      var q = cart[m.id];
+      return '<div class="item"><div class="name">' + m.name + '</div>'
+        + '<div class="sum">' + money(m.price * q) + '</div>'
+        + '<div class="ctl"><button type="button" data-dec="' + m.id + '" aria-label="Убрать одну">−</button>'
+        + '<span>' + q + '</span>'
+        + '<button type="button" data-inc="' + m.id + '" aria-label="Добавить ещё">+</button></div></div>';
+    }).join('') : '<div class="empty">Пока пусто — добавьте блюдо из меню</div>';
+    $('toOrder').disabled = !t.count;
+  }
+
+  function setCat(cat, btn){
+    document.querySelectorAll('[data-cat]').forEach(function(b){
+      var on = b === btn;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    renderMenu(cat);
+  }
+
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('[data-add],[data-inc],[data-dec],[data-cat]');
+    if (!a) return;
+    if (a.hasAttribute('data-cat')){ setCat(a.getAttribute('data-cat'), a); return; }
+    var id = a.getAttribute('data-add') || a.getAttribute('data-inc') || a.getAttribute('data-dec');
+    if (a.hasAttribute('data-dec')){
+      cart[id] = Math.max(0, (cart[id] || 0) - 1);
+      if (!cart[id]) delete cart[id];
+    } else {
+      cart[id] = (cart[id] || 0) + 1;
+    }
+    sync();
+  });
+
+  $('cartBtn').addEventListener('click', function(){ openCart(); });
+  $('mOpen').addEventListener('click', function(){ openCart(); });
+  function openCart(){ $('drawer').classList.add('on'); $('scrim').classList.add('on'); }
+  function closeCart(){ $('drawer').classList.remove('on'); $('scrim').classList.remove('on'); }
+  $('closeCart').addEventListener('click', closeCart);
+  $('scrim').addEventListener('click', closeCart);
+  $('toOrder').addEventListener('click', function(){
+    closeCart();
+    document.getElementById('order').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeCart(); });
+
+  var form = $('orderForm');
+  var msg = $('msg');
+  var el = form.elements;
+  function fail(text, field){
+    msg.className = 'msg err'; msg.textContent = text;
+    if (field && field.focus) field.focus();
+    return false;
+  }
+  function resolveTime(v){
+    var d = new Date();
+    if (v === 'asap') d.setMinutes(d.getMinutes() + 40);
+    else if (v === '60') d.setMinutes(d.getMinutes() + 60);
+    else { var p = v.split(':'); d.setHours(+p[0], +p[1], 0, 0); }
+    return ('0'+d.getHours()).slice(-2) + ':' + ('0'+d.getMinutes()).slice(-2);
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var t = totals();
+    if (!t.count) return fail('Сначала выберите блюда в меню.');
+    if (el['bot-field'].value) return;
+    var name = el.name.value.trim(), phone = el.phone.value.trim(), address = el.address.value.trim();
+    if (name.length < 2) return fail('Укажите имя.', el.name);
+    if (phone.replace(/\D/g,'').length < 10) return fail('Проверьте номер телефона.', el.phone);
+    if (address.length < 5) return fail('Укажите адрес доставки.', el.address);
+    if (!el.time.value) return fail('Выберите время доставки.', el.time);
+    if (!el.consent.checked) return fail('Нужно согласие на обработку данных.', el.consent);
+
+    var order = MENU.filter(function(m){ return cart[m.id]; }).map(function(m){
+      return m.name + ' ×' + cart[m.id];
+    }).join(', ');
+    var today = new Date(), p = function(n){ return (n<10?'0':'')+n; };
+
+    var btn = form.querySelector('button[type=submit]');
+    btn.disabled = true; btn.textContent = 'Отправляем…';
+    var body = new URLSearchParams({
+      name: name,
+      phone: phone,
+      booking_date: today.getFullYear() + '-' + p(today.getMonth()+1) + '-' + p(today.getDate()),
+      booking_time: resolveTime(el.time.value),
+      guests: String(t.count),
+      zone: 'Доставка · ' + t.total + ' ₸',
+      comment: ('Адрес: ' + address + ' | Заказ: ' + order + ' | ' + el.comment.value.trim()).slice(0, 300),
+      consent: 'on',
+      consent_at: new Date().toISOString(),
+      brand: 'FOOD',
+      source_page: 'food'
+    });
+    fetch(form.getAttribute('action'), {
+      method: 'POST',
+      body: body,
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
+    }).then(function(r){
+      if (r.status === 429) throw new Error('rate');
+      if (!r.ok) throw new Error('bad');
+      msg.className = 'msg ok';
+      msg.textContent = 'Заказ принят! Перезвоним для подтверждения, доставим за 30 минут.';
+      cart = {};
+      sync();
+      form.reset();
+    }).catch(function(err){
+      msg.className = 'msg err';
+      msg.textContent = err && err.message === 'rate'
+        ? 'Слишком много заказов подряд. Позвоните: +7 778 414 85 46.'
+        : 'Не удалось отправить. Позвоните: +7 778 414 85 46.';
+    }).then(function(){
+      btn.disabled = false; btn.textContent = 'Заказать доставку';
+    });
+  });
+
+  var y = $('y'); if (y) y.textContent = new Date().getFullYear();
+
+  renderMenu('all');
+  sync();
+
+  var items = document.querySelectorAll('.r');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: .05 });
+    items.forEach(function(n){ io.observe(n); });
+  } else {
+    items.forEach(function(n){ n.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
